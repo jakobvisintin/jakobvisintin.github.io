@@ -1,0 +1,92 @@
+import type { Metadata } from "next";
+import { Anton, Inter, Instrument_Serif } from "next/font/google";
+import "./globals.css";
+import type { CSSProperties } from "react";
+import Nav from "@/components/Nav";
+import PageTransition from "@/components/PageTransition";
+import Cursor from "@/components/Cursor";
+import Footer from "@/components/Footer";
+
+const anton = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  style: "normal",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://www.thelastframe.photo"),
+  title: {
+    default: "The Last Frame — Basketball Photography",
+    template: "%s — The Last Frame",
+  },
+  description:
+    "Cinematic basketball photography by Jakob. Action, atmosphere and intimate stories from the world of basketball.",
+  keywords: [
+    "basketball photography",
+    "sports photography",
+    "cinematic photography",
+    "player portraits",
+  ],
+  authors: [{ name: "Jakob" }],
+  creator: "Jakob",
+  openGraph: {
+    title: "The Last Frame — Basketball Photography",
+    description:
+      "Cinematic basketball photography — action, atmosphere and intimate stories.",
+    type: "website",
+    siteName: "The Last Frame",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "The Last Frame — Basketball Photography",
+    description:
+      "Cinematic basketball photography — action, atmosphere and intimate stories.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${anton.className} ${inter.className} ${instrumentSerif.className}`}
+      style={
+        {
+          "--font-anton": anton.style.fontFamily,
+          "--font-inter": inter.style.fontFamily,
+          "--font-instrument-serif": instrumentSerif.style.fontFamily,
+        } as CSSProperties
+      }
+    >
+      <body>
+        <Nav />
+        <Cursor />
+        <PageTransition>{children}</PageTransition>
+        <Footer />
+      </body>
+    </html>
+  );
+}
