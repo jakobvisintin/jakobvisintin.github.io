@@ -235,9 +235,20 @@ ol {
 }
 
 .lang-flag {
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  display: flex;
+  align-items: center;
+}
+
+.flag {
+  display: block;
+  width: 18px;
+  height: auto;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(236, 234, 227, 0.18);
+}
+
+.lang-option .flag {
+  width: 24px;
 }
 
 .lang-menu {
