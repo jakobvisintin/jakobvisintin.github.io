@@ -5,8 +5,8 @@ built as an editorial-sports experience blending **action** and **story**.
 
 ## Stack
 
-- **Next.js 15** (App Router) + React 19
-- **framer-motion** for cinematic page transitions, scroll reveals, hero motion
+- **Next.js 15** (App Router) + React 19, static export (`output: "export"`)
+- **framer-motion** for page transitions, scroll reveals and hero motion
 - **next/font/google** — Anton (display), Inter (text), Instrument Serif (accent)
 - Plain global CSS design system (art direction tokens in `app/globals.css`)
 
@@ -14,41 +14,41 @@ built as an editorial-sports experience blending **action** and **story**.
 
 ```bash
 npm run dev              # start dev server
-npm run build            # production build
-npm run start            # serve production build
-npm run generate:placeholders  # regenerate placeholder imagery
+npm run build            # production build (static export to out/)
+npm run start            # serve the production build
+npm run lint             # lint
 ```
 
 ## On structure
 
 - `app/` — routes: `/` (home), `/the-game`, `/stories`, `/about`, `/contact`, `/selected-works`, `/my-work/[album]`
-- `components/` — Intro, Hero, Marquee, Photo, Gallery, Lightbox, Nav (+fullscreen menu), Cursor, SoundToggle, PageTransition, SectionHeading, Footer, Monogram
-- `lib/` — site identity / content configuration and portfolio content structure
-- `public/photos/` — imagery (placeholders generated into SVG until real photography lands)
-- `scripts/` — placeholder asset generator
+- `components/` — Hero, Photo, Gallery, Lightbox, Nav (+fullscreen menu), PageTransition, SectionHeading, Footer, Monogram, LanguageSwitcher, AlbumShowcase, ScreenshotGuard, Slideshow, WordBackground
+- `lib/` — site identity, i18n (EN / SL / IT), asset base path and portfolio content
+- `public/photos/` — the photographer's photographs, grouped in `Buducnost/`, `Dom/` and `Jadran/`
 
-## Status / placeholders
+## Content
 
-Content, copy and imagery in `lib/` and `public/photos/` were placeholder assets
-during development; they have since been rewired to the photographer's real
-photographs (`public/photos/*.jpg`).
-
-All remaining `PLACEHOLDER` copy markers in `lib/` and `lib/site.ts` should be
-replaced with the photographer's real details (name, dates, locations, teams,
-narratives) before launch.
-Replace `/photos/*` sources and the fields in `lib/projects.ts` / `lib/site.ts` —
-layouts pick up changes automatically from the content layer.
+Photographs live in `public/photos/<album>/`; album pages read every image in
+their folder at build time. Copy is translated in `lib/i18n.ts` and site
+identity lives in `lib/site.ts`.
 
 ## Experience notes
 
-- Cinematic intro sequence (auto-advance, skip, reduced-motion aware)
 - Full-screen hero with slow zoom + scroll parallax
+- Hover-activated album slideshows, three images at a time
+- Album galleries with a screenshot warning and copy/save protections
 - Fullscreen image lightbox (keyboard: Esc / ← / →)
-- Custom cursor (desktop, pointer-fine only, reduced-motion aware)
-- Ambient audio via Web Audio API, opt-in toggle, never forced
 - Fullscreen menu overlay (mobile / large screens)
-- Scroll reveals via framer-motion, masked type, marquee, serif editorial accents
-- Dark / light theme switch (persisted, respects system preference)
-- EN / IT / SR translations via language switcher button (persisted)
+- Scroll-reactive display titles
+- EN / SL / IT translations via language switcher (persisted)
 - SEO: metadata, Open Graph, sitemap, robots
-- Responsive from 390px up, reduced-motion aware, touch friendly
+- Responsive from 320px up, reduced-motion aware, touch friendly
+
+## Deployment
+
+Deployed to GitHub Pages on every push to `main` via
+`.github/workflows/deploy.yml`. The workflow sets
+`NEXT_PUBLIC_BASE_PATH=/photography-portfolio`, which is applied both by
+`next.config.ts` (basePath) and by `lib/asset.ts` for public image paths.
+
+Live: https://jakobvisintin.github.io/photography-portfolio/

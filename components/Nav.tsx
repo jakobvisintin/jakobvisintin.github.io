@@ -95,7 +95,7 @@ function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => void }) 
         >
           <div className="container">
             <div className="label" style={{ marginBottom: 40 }}>
-              <span>Menu</span>
+              <span>{t("menu.title")}</span>
             </div>
             <nav className="menu-list" aria-label="Menu">
               {menuEntries.map((entry, i) => (
@@ -113,8 +113,8 @@ function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => void }) 
               ))}
             </nav>
             <div className="menu-footer">
-              <a href="/contact">jakob.visintin.dev@gmail.com</a>
-              <span>Available for commissions</span>
+              <a href="mailto:jakob.visintin.dev@gmail.com">jakob.visintin.dev@gmail.com</a>
+              <span>{t("menu.available")}</span>
             </div>
           </div>
         </motion.div>
