@@ -3,10 +3,9 @@
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import Photo from "@/components/Photo";
-import Slideshow from "@/components/Slideshow";
 import AlbumShowcase from "@/components/AlbumShowcase";
 import SectionHeading from "@/components/SectionHeading";
-import { albums, topImages } from "@/lib/projects";
+import { albums } from "@/lib/projects";
 import { photographer } from "@/lib/site";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -17,22 +16,7 @@ export default function Home() {
     <>
       <Hero />
 
-      {/* ————— 00 · Top Images ————— */}
-      <section className="section section-black" id="top-images" style={{ paddingTop: "calc(var(--nav-h) + 40px)", paddingBottom: 0 }}>
-        <div className="container">
-          <div className="section-head" style={{ marginBottom: 40 }}>
-            <div className="label">
-              <span>Top Images</span>
-            </div>
-            <h2 className="display section-title" style={{ fontSize: "clamp(48px, 7vw, 140px)" }}>
-              The frames that matter
-            </h2>
-          </div>
-          <Slideshow images={topImages} />
-        </div>
-      </section>
-
-      {/* ————— 00 · The Photographer ————— */}
+      {/* ————— The Photographer ————— */}
       <section className="section section-black" id="photographer">
         <div className="container">
           <div
