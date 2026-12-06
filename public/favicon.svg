@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <rect width="100" height="100" fill="#0a0a0b"/>
+  <rect width="100" height="100" fill="#000000"/>
   <g
     font-family="Arial Black, Helvetica, sans-serif"
     font-weight="900"
@@ -8,9 +8,9 @@
     letter-spacing="-3"
     text-anchor="middle"
   >
-    <text x="55" y="67" fill="#ffffff" opacity="0.18">JV</text>
-    <text x="53.5" y="65.5" fill="#ffffff" opacity="0.3">JV</text>
-    <text x="52" y="64" fill="#ffffff" opacity="0.45">JV</text>
-    <text x="50" y="62" fill="#ffffff">JV</text>
+    <text x="55" y="67" fill="#830000">JV</text>
+    <text x="53.5" y="65.5" fill="#830000">JV</text>
+    <text x="52" y="64" fill="#bc0202">JV</text>
+    <text x="50" y="62" fill="#ff0000">JV</text>
   </g>
 </svg>
