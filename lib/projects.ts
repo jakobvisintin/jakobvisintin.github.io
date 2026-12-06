@@ -168,7 +168,7 @@ export const topImages: GalleryImage[] = [
   { src: "/photos/Jadran/img0948.jpg", alt: "Basketball photography — Jadran, arena atmosphere", caption: "Jadran — arena atmosphere", ratio: "16/9" },
   { src: "/photos/Jadran/img0966.jpg", alt: "Basketball photography — Jadran, team moments", caption: "Jadran — team moments", ratio: "16/9" },
   { src: "/photos/Jadran/img0771.jpg", alt: "Basketball photography — Jadran, competition", caption: "Jadran — competition", ratio: "16/9" },
-  { src: "/photos/Dom/img0260.jpg", alt: "Basketball photography — Dom, human stories", caption: "Dom — human stories", ratio: "16/9" },
+  { src: "/photos/Dom/img0253.jpg", alt: "Basketball photography — Dom, behind the scenes", caption: "Dom — behind the scenes", ratio: "16/9" },
   { src: "/photos/Dom/img0364.jpg", alt: "Basketball photography — Dom, details", caption: "Dom — details", ratio: "16/9" },
   { src: "/photos/Dom/img0227.jpg", alt: "Basketball photography — Dom, behind the scenes", caption: "Dom — behind the scenes", ratio: "16/9" },
   { src: "/photos/Buducnost/s1970.jpg", alt: "Basketball photography — Buducnost, emotions", caption: "Buducnost — emotions", ratio: "16/9" },

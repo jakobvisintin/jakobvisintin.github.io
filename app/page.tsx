@@ -75,7 +75,7 @@ export default function Home() {
 
           <div style={{ marginTop: "clamp(60px, 9vh, 120px)", maxWidth: 560 }}>
             <Photo
-              src="/photos/Buducnost/s1928.jpg"
+              src="/photos/Buducnost/s2362.jpg"
               alt={`Portrait photograph of ${photographer.fullName} — the photographer`}
               ratio="4/5"
               caption="Jakob Visintin"
@@ -95,7 +95,7 @@ export default function Home() {
 
           <div className="intro-split">
             <Photo
-              src="/photos/Dom/img0260.jpg"
+              src="/photos/Dom/img0346.jpg"
               alt="Basketball photography — quiet moment before the storm"
               ratio="2/3"
             />
