@@ -115,11 +115,11 @@ export default async function MyWorkAlbum({
               paddingTop: "clamp(32px, 5vh, 56px)",
             }}
           >
-            <Link href={`/my-work/${prev.slug}`} className="btn">
-              ← {prev.title}
+            <Link href={`/my-work/${prev.slug}`} className="btn fx-9">
+              <span className="btn-label">← {prev.title}</span>
             </Link>
-            <Link href={`/my-work/${next.slug}`} className="btn">
-              {next.title} →
+            <Link href={`/my-work/${next.slug}`} className="btn fx-9">
+              <span className="btn-label">{next.title} →</span>
             </Link>
           </div>
         </div>

@@ -43,11 +43,11 @@ export default function Contact() {
         />
 
         <div style={{ display: "flex", gap: 20, justifyContent: "center", flexWrap: "wrap", marginBottom: 80 }}>
-          <a className="btn" href={`mailto:${contact.email}`}>
-            {contact.email}
+          <a className="btn fx-9" href={`mailto:${contact.email}`}>
+            <span className="btn-label">{contact.email}</span>
           </a>
-          <Link href="/about" className="btn">
-            <Localized k="contact.moreAbout" as="span" />
+          <Link href="/about" className="btn fx-9">
+            <Localized k="contact.moreAbout" as="span" className="btn-label" />
           </Link>
         </div>
 

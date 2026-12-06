@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Inter, Instrument_Serif } from "next/font/google";
+import { Sora, Manrope } from "next/font/google";
 import "./globals.css";
 import type { CSSProperties } from "react";
 import Nav from "@/components/Nav";
@@ -9,21 +9,14 @@ import ScrollTitles from "@/components/ScrollTitles";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { asset } from "@/lib/asset";
 
-const anton = Anton({
+const sora = Sora({
   subsets: ["latin"],
-  weight: "400",
-  style: "normal",
+  weight: ["400", "700"],
 });
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -74,12 +67,11 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${anton.className} ${inter.className} ${instrumentSerif.className}`}
+      className={`${sora.className} ${manrope.className}`}
       style={
         {
-          "--font-anton": anton.style.fontFamily,
-          "--font-inter": inter.style.fontFamily,
-          "--font-instrument-serif": instrumentSerif.style.fontFamily,
+          "--font-sora": sora.style.fontFamily,
+          "--font-manrope": manrope.style.fontFamily,
         } as CSSProperties
       }
     >

@@ -120,8 +120,8 @@ export default function ScreenshotGuard() {
                   ? t("guard.bodyScreenshot")
                   : t("guard.bodyFirst")}
               </p>
-              <button type="button" className="btn" onClick={dismiss}>
-                {t("guard.dismiss")}
+              <button type="button" className="btn fx-9" onClick={dismiss}>
+                <span className="btn-label">{t("guard.dismiss")}</span>
               </button>
             </motion.div>
           </motion.div>

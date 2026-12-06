@@ -20,8 +20,8 @@ export default function NotFound() {
           </p>
           <h1 className="display cta-title">{t("notFound.title")}</h1>
           <p style={{ color: "var(--grey)", marginBottom: 48 }}>{t("notFound.body")}</p>
-          <Link href="/" className="btn">
-            {t("notFound.cta")}
+          <Link href="/" className="btn fx-9">
+            <span className="btn-label">{t("notFound.cta")}</span>
           </Link>
         </motion.div>
       </div>

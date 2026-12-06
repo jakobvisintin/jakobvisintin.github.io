@@ -56,8 +56,10 @@ export default function AlbumShowcase() {
               </button>
             ))}
             <div style={{ marginTop: 28 }}>
-              <Link href={`/my-work/${album.slug}`} className="btn">
-                {t("albums.view")} {album.title}
+              <Link href={`/my-work/${album.slug}`} className="btn fx-9">
+                <span className="btn-label">
+                  {t("albums.view")} {album.title}
+                </span>
               </Link>
             </div>
           </div>

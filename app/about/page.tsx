@@ -136,8 +136,8 @@ export default function About() {
               <Localized k="about.cta.accent" as="span" />
             </span>
           </h2>
-          <Link href="/contact" className="btn">
-            <Localized k="contact.getInTouch" as="span" />
+          <Link href="/contact" className="btn fx-9">
+            <Localized k="contact.getInTouch" as="span" className="btn-label" />
           </Link>
         </div>
       </section>

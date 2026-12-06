@@ -102,16 +102,13 @@ export default function Home() {
                 >
                   {album.title}
                 </h3>
-                <p style={{ color: "var(--grey)", fontSize: 14, marginTop: 8 }}>
-                  {t(album.descriptionKey)}
-                </p>
               </Link>
             ))}
           </div>
 
           <div style={{ textAlign: "center", marginTop: "clamp(60px, 8vh, 100px)" }}>
-            <Link href="/selected-works" className="btn">
-              {t("works.theWorks")}
+            <Link href="/selected-works" className="btn fx-9">
+              <span className="btn-label">{t("works.theWorks")}</span>
             </Link>
           </div>
         </div>
@@ -143,8 +140,8 @@ export default function Home() {
           >
             {t("home.contact.p1")}
           </p>
-          <Link href="/contact" className="btn">
-            {t("contact.start")}
+          <Link href="/contact" className="btn fx-9">
+            <span className="btn-label">{t("contact.start")}</span>
           </Link>
         </div>
       </section>

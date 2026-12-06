@@ -27,8 +27,8 @@ export default function SelectedWorks() {
           </div>
 
           <div style={{ textAlign: "center" }}>
-            <Link href="/selected-works#works" className="btn">
-              <Localized k="works.theWorks" as="span" />
+            <Link href="/selected-works#works" className="btn fx-9">
+              <Localized k="works.theWorks" as="span" className="btn-label" />
             </Link>
           </div>
         </div>
