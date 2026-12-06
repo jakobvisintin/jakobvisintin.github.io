@@ -1,4 +1,5 @@
 import Monogram from "@/components/Monogram";
+import { asset } from "@/lib/asset";
 
 const previews = [
   { src: "/photos/Jadran/img0386.jpg", alt: "Basketball action" },
@@ -27,7 +28,7 @@ export default function InstagramCard() {
       <div className="ig-grid">
         {previews.map((preview) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={preview.src} src={preview.src} alt={preview.alt} loading="lazy" />
+          <img key={preview.src} src={asset(preview.src)} alt={preview.alt} loading="lazy" />
         ))}
       </div>
       <span className="ig-cta">Follow on Instagram</span>

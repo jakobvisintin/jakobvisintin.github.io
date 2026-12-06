@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import type { ImageRatio } from "@/lib/projects";
+import { asset } from "@/lib/asset";
 import type { CSSProperties } from "react";
 
 interface PhotoProps {
@@ -64,7 +65,7 @@ export default function Photo({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={src}
+            src={asset(src)}
             alt={alt}
             className="photo-img"
             loading={priority ? "eager" : "lazy"}

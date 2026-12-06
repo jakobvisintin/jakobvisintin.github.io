@@ -6,6 +6,7 @@ import Nav from "@/components/Nav";
 import PageTransition from "@/components/PageTransition";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { asset } from "@/lib/asset";
 
 const anton = Anton({
   subsets: ["latin"],
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    icon: [{ url: asset("/favicon.svg"), type: "image/svg+xml" }],
   },
 };
 

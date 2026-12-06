@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import type { GalleryImage } from "@/lib/projects";
+import { asset } from "@/lib/asset";
 
 interface SlideshowProps {
   images: GalleryImage[];
@@ -39,7 +40,7 @@ export default function Slideshow({ images, interval = 6000 }: SlideshowProps) {
       >
         <div className="photo-fill">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={current.src} alt={current.alt} className="photo-img" />
+          <img src={asset(current.src)} alt={current.alt} className="photo-img" />
         </div>
       </motion.div>
 

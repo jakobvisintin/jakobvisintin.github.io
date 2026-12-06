@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { GalleryImage } from "@/lib/projects";
+import { asset } from "@/lib/asset";
 
 interface LightboxProps {
   images: GalleryImage[];
@@ -106,7 +107,7 @@ export default function Lightbox({
         >
           <motion.img
             className="lightbox-img"
-            src={image.src}
+            src={asset(image.src)}
             alt={image.alt}
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}

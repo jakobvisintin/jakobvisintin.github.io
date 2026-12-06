@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { photographer } from "@/lib/site";
+import { asset } from "@/lib/asset";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export default function Hero() {
@@ -29,7 +30,7 @@ export default function Hero() {
           style={{ position: "absolute", inset: 0 }}
         >
           <Image
-            src="/photos/Jadran/img0593.jpg"
+            src={asset("/photos/Jadran/img0593.jpg")}
             alt={`Cinematic basketball action photograph — ${photographer.fullName}`}
             fill
             priority
