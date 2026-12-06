@@ -8,7 +8,7 @@ export const pageTransition = {
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] as const },
+    transition: { duration: 0.5, ease: [0.76, 0, 0.24, 1] as const },
   },
 };
 
