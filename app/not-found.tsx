@@ -1,10 +1,12 @@
-import { useState } from "react";
 "use client";
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function NotFound() {
+  const { t } = useLanguage();
+
   return (
     <section className="section section-black" style={{ minHeight: "70vh" }}>
       <div className="container cta">
@@ -16,16 +18,13 @@ export default function NotFound() {
           <p className="label" style={{ justifyContent: "center" }}>
             <span>Error 404</span>
           </p>
-          <h1 className="display cta-title">Lost in the Offense</h1>
-          <p style={{ color: "var(--grey)", marginBottom: 48 }}>
-            This frame doesn&apos;t exist. Let&apos;s get you back to the game.
-          </p>
+          <h1 className="display cta-title">{t("notFound.title")}</h1>
+          <p style={{ color: "var(--grey)", marginBottom: 48 }}>{t("notFound.body")}</p>
           <Link href="/" className="btn">
-            Back to the Beginning
+            {t("notFound.cta")}
           </Link>
         </motion.div>
       </div>
     </section>
   );
 }
-

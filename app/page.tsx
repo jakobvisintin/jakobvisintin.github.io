@@ -46,13 +46,10 @@ export default function Home() {
                 className="serif-accent"
                 style={{ fontSize: "clamp(22px, 2.6vw, 40px)", lineHeight: 1.25, marginBottom: 32 }}
               >
-                Two years ago I picked up a camera. Today I chase the moments
-                nobody else sees.
+                {t("home.photographer.p1")}
               </p>
               <p style={{ maxWidth: 480, color: "var(--grey)", fontSize: 15, lineHeight: 1.8 }}>
-                I shoot basketball the way I always wanted to — with patience, with
-                obsession, with the belief that the frame before the dunk and the
-                breath after the buzzer carry the real story.
+                {t("home.photographer.p2")}
               </p>
             </div>
           </div>
@@ -106,7 +103,7 @@ export default function Home() {
                   {album.title}
                 </h3>
                 <p style={{ color: "var(--grey)", fontSize: 14, marginTop: 8 }}>
-                  {album.description}
+                  {t(album.descriptionKey)}
                 </p>
               </Link>
             ))}
@@ -114,7 +111,7 @@ export default function Home() {
 
           <div style={{ textAlign: "center", marginTop: "clamp(60px, 8vh, 100px)" }}>
             <Link href="/selected-works" className="btn">
-              The Works
+              {t("works.theWorks")}
             </Link>
           </div>
         </div>
@@ -144,11 +141,10 @@ export default function Home() {
               textAlign: "center",
             }}
           >
-            Commissions, press shoots, documentary work, brand stories. If it
-            happens in basketball, I want to be there.
+            {t("home.contact.p1")}
           </p>
           <Link href="/contact" className="btn">
-            Start a Conversation
+            {t("contact.start")}
           </Link>
         </div>
       </section>

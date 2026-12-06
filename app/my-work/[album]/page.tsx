@@ -6,6 +6,7 @@ import path from "node:path";
 import WordBackground from "@/components/WordBackground";
 import Photo from "@/components/Photo";
 import ScreenshotGuard from "@/components/ScreenshotGuard";
+import Localized from "@/components/Localized";
 import { albums, getAlbum, type GalleryImage } from "@/lib/projects";
 
 export const dynamicParams = false;
@@ -88,7 +89,9 @@ export default async function MyWorkAlbum({
       >
         <div className="container" style={{ position: "relative" }}>
           <p className="label" style={{ marginBottom: 32 }}>
-            <span>{images.length} photographs</span>
+            <span>
+              {images.length} <Localized k="album.photographs" as="span" />
+            </span>
           </p>
           <div className="gallery-grid is-masonry">
             {rest.map((image) => (

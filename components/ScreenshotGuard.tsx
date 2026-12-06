@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLanguage } from "@/components/LanguageProvider";
 
 type Reason = "first" | "screenshot";
 
 export default function ScreenshotGuard() {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<Reason>("first");
 
@@ -66,8 +68,8 @@ export default function ScreenshotGuard() {
   return (
     <>
       <div className="print-warning" aria-hidden="true">
-        <p>Screenshots and printing are not permitted.</p>
-        <p>All photographs © Jakob Visintin.</p>
+        <p>{t("guard.print1")}</p>
+        <p>{t("guard.print2")}</p>
       </div>
 
       <AnimatePresence>
@@ -98,13 +100,13 @@ export default function ScreenshotGuard() {
                 ⚠
               </motion.div>
               <p className="label" style={{ marginBottom: 16 }}>
-                <span>Please don&apos;t screenshot</span>
+                <span>{t("guard.label")}</span>
               </p>
               <h2
                 className="display"
                 style={{ fontSize: "clamp(32px, 6vw, 64px)", marginBottom: 16 }}
               >
-                These frames are protected.
+                {t("guard.title")}
               </h2>
               <p
                 style={{
@@ -115,11 +117,11 @@ export default function ScreenshotGuard() {
                 }}
               >
                 {reason === "screenshot"
-                  ? "Screenshots and downloads are not allowed. Every photograph here is the work of Jakob Visintin."
-                  : "Every photograph here is the work of Jakob Visintin. Please don't screenshot, save or repost without permission."}
+                  ? t("guard.bodyScreenshot")
+                  : t("guard.bodyFirst")}
               </p>
               <button type="button" className="btn" onClick={dismiss}>
-                I understand
+                {t("guard.dismiss")}
               </button>
             </motion.div>
           </motion.div>

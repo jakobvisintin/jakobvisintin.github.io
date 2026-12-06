@@ -13,6 +13,6 @@ interface LocalizedProps {
 
 export default function Localized({ k, as = "p", className, style }: LocalizedProps) {
   const { t } = useLanguage();
-  const Tag = as as "p" | "h1" | "h2" | "h3" | "span" | "div" | "label";
+  const Tag = as as "p" | "h1" | "h2" | "h3" | "span" | "div" | "label" | "li";
   return <Tag className={className} style={style}>{t(k)}</Tag>;
 }

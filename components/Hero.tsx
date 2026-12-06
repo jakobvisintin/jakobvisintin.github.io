@@ -42,8 +42,8 @@ export default function Hero() {
       <div className="hero-veil" />
 
       <div className="hero-top">
-        <span className="label">Basketball Photography</span>
-        <span className="label">{photographer.location}</span>
+        <span className="label">{t("hero.basketball")}</span>
+        <span className="label">{t("hero.location")}</span>
       </div>
 
       <div className="hero-content">
@@ -56,7 +56,7 @@ export default function Hero() {
         <div className="hero-meta">
           <p className="hero-sub">{t("hero.subtitle")}</p>
           <div className="scroll-cue">
-            <span>Scroll</span>
+            <span>{t("hero.scroll")}</span>
             <div className="scroll-line" />
           </div>
         </div>

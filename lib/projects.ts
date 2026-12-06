@@ -6,6 +6,8 @@
 
 export type ImageRatio = "3/2" | "2/3" | "1/1" | "16/9" | "4/5";
 
+import type { TranslationKey } from "@/lib/i18n";
+
 export interface GalleryImage {
   /** Image path, e.g. "/photos/Jadran/img0593.jpg" (real photography; swap paths to update the archive). */
   src: string;
@@ -22,7 +24,7 @@ export interface Album {
   /** Folder inside public/photos */
   folder: string;
   cover: string;
-  description: string;
+  descriptionKey: TranslationKey;
 }
 
 export const albums: Album[] = [
@@ -32,7 +34,7 @@ export const albums: Album[] = [
     subtitle: "The Gym",
     folder: "Jadran",
     cover: "/photos/Jadran/img0386.jpg",
-    description: "Speed, flight and arena atmosphere.",
+    descriptionKey: "album.jadran.desc",
   },
   {
     slug: "dom",
@@ -40,7 +42,7 @@ export const albums: Album[] = [
     subtitle: "The Jerseys",
     folder: "Dom",
     cover: "/photos/Dom/img0260.jpg",
-    description: "Portraits, uniforms and the people inside them.",
+    descriptionKey: "album.dom.desc",
   },
   {
     slug: "buducnost",
@@ -48,21 +50,21 @@ export const albums: Album[] = [
     subtitle: "The Personal",
     folder: "Buducnost",
     cover: "/photos/Buducnost/s1928.jpg",
-    description: "Rituals, emotions and quiet moments before the noise.",
+    descriptionKey: "album.buducnost.desc",
   },
 ];
 
 export const getAlbum = (slug: string) => albums.find((album) => album.slug === slug);
 
 export interface GalleryCategory {
-  label: string;
+  labelKey: TranslationKey;
   value: string;
   images: GalleryImage[];
 }
 
 export const theGameCategories: GalleryCategory[] = [
   {
-    label: "Action",
+    labelKey: "category.action",
     value: "action",
     images: [
       { src: "/photos/Jadran/img0593.jpg", alt: "Basketball photography — in-game action", caption: "In-game action", ratio: "3/2" },
@@ -71,7 +73,7 @@ export const theGameCategories: GalleryCategory[] = [
     ],
   },
   {
-    label: "Competition",
+    labelKey: "category.competition",
     value: "competition",
     images: [
       { src: "/photos/Jadran/img0771.jpg", alt: "Basketball photography — competition", caption: "Competition", ratio: "3/2" },
@@ -79,21 +81,21 @@ export const theGameCategories: GalleryCategory[] = [
     ],
   },
   {
-    label: "Arenas",
+    labelKey: "category.arenas",
     value: "arenas",
     images: [
       { src: "/photos/Jadran/img0948.jpg", alt: "Basketball photography — arena atmosphere", caption: "Arena atmosphere", ratio: "3/2" },
     ],
   },
   {
-    label: "Celebrations",
+    labelKey: "category.celebrations",
     value: "celebrations",
     images: [
       { src: "/photos/Jadran/img0960.jpg", alt: "Basketball photography — celebrations", caption: "Celebrations", ratio: "3/2" },
     ],
   },
   {
-    label: "Team Moments",
+    labelKey: "category.team",
     value: "team",
     images: [
       { src: "/photos/Jadran/img0966.jpg", alt: "Basketball photography — team moments", caption: "Team moments", ratio: "3/2" },
@@ -103,7 +105,7 @@ export const theGameCategories: GalleryCategory[] = [
 
 export const theStoryCategories: GalleryCategory[] = [
   {
-    label: "Emotions",
+    labelKey: "category.emotions",
     value: "emotions",
     images: [
       { src: "/photos/Jadran/img0386.jpg", alt: "Basketball photography — emotions", caption: "Emotions", ratio: "3/2" },
@@ -112,7 +114,7 @@ export const theStoryCategories: GalleryCategory[] = [
     ],
   },
   {
-    label: "Details",
+    labelKey: "category.details",
     value: "details",
     images: [
       { src: "/photos/Dom/img0364.jpg", alt: "Basketball photography — details", caption: "Details", ratio: "3/2" },
@@ -121,7 +123,7 @@ export const theStoryCategories: GalleryCategory[] = [
     ],
   },
   {
-    label: "Behind the Scenes",
+    labelKey: "category.behind",
     value: "behind-the-scenes",
     images: [
       { src: "/photos/Dom/img0227.jpg", alt: "Basketball photography — behind the scenes", caption: "Behind the scenes", ratio: "4/5" },
@@ -130,7 +132,7 @@ export const theStoryCategories: GalleryCategory[] = [
     ],
   },
   {
-    label: "Human Stories",
+    labelKey: "category.human",
     value: "human-stories",
     images: [
       { src: "/photos/Dom/img0260.jpg", alt: "Basketball photography — human stories", caption: "Human stories", ratio: "4/5" },

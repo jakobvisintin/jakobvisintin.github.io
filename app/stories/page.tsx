@@ -50,11 +50,12 @@ export default function Stories() {
               style={{ marginBottom: category.images.length > 1 ? 56 : 0 }}
             >
               <span className="label">
-                <span>{category.label}</span>
+                <Localized k={category.labelKey} as="span" />
               </span>
               <span className="label">
                 <span>
-                  {String(category.images.length).padStart(2, "0")} Images
+                  {String(category.images.length).padStart(2, "0")}{" "}
+                  <Localized k="images.count" as="span" />
                 </span>
               </span>
             </div>

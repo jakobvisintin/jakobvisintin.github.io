@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { photographer, contact } from "@/lib/site";
+import { photographer } from "@/lib/site";
 import Localized from "@/components/Localized";
 import WordBackground from "@/components/WordBackground";
+import type { TranslationKey } from "@/lib/i18n";
 
 export const metadata: Metadata = {
   title: "About",
   description:
     "Jakob Visintin — the photographer's passion, approach and ambition to shoot for professional basketball.",
 };
+
+const approachKeys: TranslationKey[] = [
+  "about.approach.1",
+  "about.approach.2",
+  "about.approach.3",
+  "about.approach.4",
+];
 
 export default function About() {
   return (
@@ -39,13 +47,17 @@ export default function About() {
               <p className="label" style={{ marginBottom: 14 }}>
                 <Localized k="about.zone" as="span" />
               </p>
-              <p style={{ fontSize: 14, color: "var(--offwhite)" }}>{photographer.location}</p>
+              <p style={{ fontSize: 14, color: "var(--offwhite)" }}>
+                <Localized k="hero.location" as="span" />
+              </p>
             </div>
             <div>
               <p className="label" style={{ marginBottom: 14 }}>
                 <Localized k="about.age" as="span" />
               </p>
-              <p style={{ fontSize: 14, color: "var(--offwhite)" }}>{photographer.age} Years Old</p>
+              <p style={{ fontSize: 14, color: "var(--offwhite)" }}>
+                {photographer.age} <Localized k="about.years" as="span" />
+              </p>
             </div>
           </div>
         </div>
@@ -55,63 +67,61 @@ export default function About() {
         <div className="container" style={{ maxWidth: 900 }}>
           <div className="about-block">
             <p className="label" style={{ marginBottom: 28 }}>
-              <span>The Beginning</span>
+              <Localized k="about.beginning.title" as="span" />
             </p>
-            <p style={{ fontSize: "clamp(20px, 2.4vw, 32px)", lineHeight: 1.6, marginBottom: 28 }}>
-              I started shooting basketball roughly two years ago, with a camera
-              borrowed from a friend and an obsession I couldn&apos;t explain. What
-              began as documenting pickup games turned into a visual language — one
-              I&apos;m still building, frame by frame.
-            </p>
-            <p style={{ color: "var(--grey)", lineHeight: 1.8, fontSize: 15 }}>
-              I&apos;m not here to make you forget the beginning. The beginning is
-              the point.
-            </p>
+            <Localized
+              k="about.beginning.p1"
+              as="p"
+              style={{ fontSize: "clamp(20px, 2.4vw, 32px)", lineHeight: 1.6, marginBottom: 28 }}
+            />
+            <Localized
+              k="about.beginning.p2"
+              as="p"
+              style={{ color: "var(--grey)", lineHeight: 1.8, fontSize: 15 }}
+            />
           </div>
 
           <div className="about-block">
             <p className="label" style={{ marginBottom: 28 }}>
-              <span>The First Camera</span>
+              <Localized k="about.camera.title" as="span" />
             </p>
-            <p style={{ fontSize: "clamp(20px, 2.4vw, 32px)", lineHeight: 1.6, marginBottom: 28 }}>
-              I got my first camera for a really low price — and it changed
-              everything. What began as a cheap tool with a borrowed lens became the
-              camera I still trust when the moment matters most.
-            </p>
-            <p style={{ color: "var(--grey)", lineHeight: 1.8, fontSize: 15 }}>
-              The first camera was not expensive. That was the point.
-            </p>
+            <Localized
+              k="about.camera.p1"
+              as="p"
+              style={{ fontSize: "clamp(20px, 2.4vw, 32px)", lineHeight: 1.6, marginBottom: 28 }}
+            />
+            <Localized
+              k="about.camera.p2"
+              as="p"
+              style={{ color: "var(--grey)", lineHeight: 1.8, fontSize: 15 }}
+            />
           </div>
 
           <div className="about-block">
             <p className="label" style={{ marginBottom: 28 }}>
-              <span>The Approach</span>
+              <Localized k="about.approach.title" as="span" />
             </p>
             <ul className="about-list">
-              {[
-                "Patience over proximity — waiting for the honest moment.",
-                "Emotion first, spectacle second — the breath matters.",
-                "Light as a character — arenas are cathedrals of shadow.",
-                "Ritual and repetition — the work is in the hours nobody sees.",
-              ].map((item) => (
-                <li key={item}>{item}</li>
+              {approachKeys.map((key) => (
+                <Localized key={key} k={key} as="li" />
               ))}
             </ul>
           </div>
 
           <div className="about-block">
             <p className="label" style={{ marginBottom: 28 }}>
-              <span>The Ambition</span>
+              <Localized k="about.ambition.title" as="span" />
             </p>
-            <p style={{ fontSize: "clamp(20px, 2.4vw, 32px)", lineHeight: 1.6, marginBottom: 28 }}>
-              My ambition is simple and unreasonable: to photograph professional
-              basketball at the highest level — teams, athletes and organisations
-              that play for more than a paycheck.
-            </p>
-            <p style={{ color: "var(--grey)", lineHeight: 1.8, fontSize: 15 }}>
-              To stand courtside with an athlete who has given everything, and make
-              a frame that outlives the possession.
-            </p>
+            <Localized
+              k="about.ambition.p1"
+              as="p"
+              style={{ fontSize: "clamp(20px, 2.4vw, 32px)", lineHeight: 1.6, marginBottom: 28 }}
+            />
+            <Localized
+              k="about.ambition.p2"
+              as="p"
+              style={{ color: "var(--grey)", lineHeight: 1.8, fontSize: 15 }}
+            />
           </div>
         </div>
       </section>
@@ -119,12 +129,15 @@ export default function About() {
       <section className="section section-charcoal cta">
         <div className="container">
           <h2 className="display cta-title">
-            Let&apos;s make
+            <Localized k="about.cta.line1" as="span" />
             <br />
-            something <span style={{ color: "var(--grey)" }}>cinematic.</span>
+            <Localized k="about.cta.line2" as="span" />{" "}
+            <span style={{ color: "var(--grey)" }}>
+              <Localized k="about.cta.accent" as="span" />
+            </span>
           </h2>
           <Link href="/contact" className="btn">
-            Get in Touch
+            <Localized k="contact.getInTouch" as="span" />
           </Link>
         </div>
       </section>

@@ -1,4 +1,5 @@
 import Monogram from "@/components/Monogram";
+import Localized from "@/components/Localized";
 import { asset } from "@/lib/asset";
 
 const previews = [
@@ -22,7 +23,9 @@ export default function InstagramCard() {
         </span>
         <span>
           <span className="ig-handle">visintin.jakob</span>
-          <span className="ig-name">Jakob Visintin · Basketball photography</span>
+          <span className="ig-name">
+            <Localized k="instagram.bio" as="span" />
+          </span>
         </span>
       </div>
       <div className="ig-grid">
@@ -31,7 +34,9 @@ export default function InstagramCard() {
           <img key={preview.src} src={asset(preview.src)} alt={preview.alt} loading="lazy" />
         ))}
       </div>
-      <span className="ig-cta">Follow on Instagram</span>
+      <span className="ig-cta">
+        <Localized k="instagram.follow" as="span" />
+      </span>
     </a>
   );
 }

@@ -1,13 +1,18 @@
-import Link from "next/link";
+"use client";
 
-const footerLinks = [
-  { href: "/", label: "Home" },
-  { href: "/selected-works", label: "My Work" },
-  { href: "/about", label: "About Me" },
-  { href: "/contact", label: "Contact" },
+import Link from "next/link";
+import { useLanguage } from "@/components/LanguageProvider";
+import type { TranslationKey } from "@/lib/i18n";
+
+const footerLinks: Array<{ href: string; label: TranslationKey }> = [
+  { href: "/", label: "nav.home" },
+  { href: "/selected-works", label: "nav.myWork" },
+  { href: "/about", label: "nav.aboutMe" },
+  { href: "/contact", label: "nav.contact" },
 ];
 
 export default function Footer() {
+  const { t } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
@@ -18,14 +23,16 @@ export default function Footer() {
             {footerLinks.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="footer-link">
-                  {link.label}
+                  {t(link.label)}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
         <div className="footer-bottom">
-          <span>© {year} Jakob Visintin. All rights reserved.</span>
+          <span>
+            © {year} Jakob Visintin. {t("footer.rights")}
+          </span>
         </div>
       </div>
     </footer>

@@ -5,10 +5,12 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { albums, albumSlides } from "@/lib/projects";
 import { asset } from "@/lib/asset";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const VISIBLE = 3;
 
 export default function AlbumShowcase() {
+  const { t } = useLanguage();
   const [active, setActive] = useState(0);
   const [index, setIndex] = useState(0);
 
@@ -38,7 +40,7 @@ export default function AlbumShowcase() {
         <div className="album-showcase-grid">
           <div className="album-showcase-text">
             <p className="label" style={{ marginBottom: 24 }}>
-              <span>The Albums</span>
+              <span>{t("albums.title")}</span>
             </p>
             {albums.map((entry, i) => (
               <button
@@ -55,7 +57,7 @@ export default function AlbumShowcase() {
             ))}
             <div style={{ marginTop: 28 }}>
               <Link href={`/my-work/${album.slug}`} className="btn">
-                View {album.title}
+                {t("albums.view")} {album.title}
               </Link>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { contact, socials, photographer } from "@/lib/site";
+import { contact, socials } from "@/lib/site";
 import Localized from "@/components/Localized";
 import WordBackground from "@/components/WordBackground";
 import InstagramCard from "@/components/InstagramCard";
@@ -17,7 +17,7 @@ export default function Contact() {
       <WordBackground />
       <div className="container" style={{ position: "relative" }}>
         <span className="label" style={{ justifyContent: "center" }}>
-          <span>Contact</span>
+          <Localized k="section.contact" as="span" />
         </span>
         <h2 className="display cta-title">
           <Localized k="cta.line1" as="span" />
@@ -29,7 +29,9 @@ export default function Contact() {
           <br />
           <Localized k="cta.line3" as="span" />
         </h2>
-        <p
+        <Localized
+          k="contact.paragraph"
+          as="p"
           style={{
             maxWidth: 560,
             margin: "0 auto 56px",
@@ -38,17 +40,14 @@ export default function Contact() {
             lineHeight: 1.8,
             textAlign: "center",
           }}
-        >
-          Commissions, pre-season shoots, game-day coverage, documentary work, brand
-          stories. If it happens in basketball, I want to be there.
-        </p>
+        />
 
         <div style={{ display: "flex", gap: 20, justifyContent: "center", flexWrap: "wrap", marginBottom: 80 }}>
           <a className="btn" href={`mailto:${contact.email}`}>
             {contact.email}
           </a>
           <Link href="/about" className="btn">
-            More About Me
+            <Localized k="contact.moreAbout" as="span" />
           </Link>
         </div>
 
@@ -65,13 +64,13 @@ export default function Contact() {
         >
           <div>
             <p className="label" style={{ marginBottom: 14 }}>
-              <span>Availability</span>
+              <Localized k="contact.availability" as="span" />
             </p>
-            <p style={{ fontSize: 14, color: "var(--offwhite)" }}>{contact.availability}</p>
+            <Localized k="contact.availabilityValue" as="p" style={{ fontSize: 14, color: "var(--offwhite)" }} />
           </div>
           <div>
             <p className="label" style={{ marginBottom: 14 }}>
-              <span>Email</span>
+              <Localized k="contact.email" as="span" />
             </p>
             <a href={`mailto:${contact.email}`} style={{ fontSize: 14, color: "var(--offwhite)" }}>
               {contact.email}
@@ -79,15 +78,17 @@ export default function Contact() {
           </div>
           <div>
             <p className="label" style={{ marginBottom: 14 }}>
-              <span>Location</span>
+              <Localized k="contact.location" as="span" />
             </p>
-            <p style={{ fontSize: 14, color: "var(--offwhite)" }}>{photographer.location}</p>
+            <p style={{ fontSize: 14, color: "var(--offwhite)" }}>
+              <Localized k="hero.location" as="span" />
+            </p>
           </div>
         </div>
 
         <div style={{ marginTop: 80 }}>
           <p className="label" style={{ justifyContent: "center", marginBottom: 28 }}>
-            <span>Elsewhere</span>
+            <Localized k="contact.elsewhere" as="span" />
           </p>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}>
             <InstagramCard />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SectionHeading from "@/components/SectionHeading";
 import MyWorkAlbums from "@/components/MyWorkAlbums";
+import Localized from "@/components/Localized";
 
 export const metadata: Metadata = {
   title: "Selected Works",
@@ -27,7 +28,7 @@ export default function SelectedWorks() {
 
           <div style={{ textAlign: "center" }}>
             <Link href="/selected-works#works" className="btn">
-              The Works
+              <Localized k="works.theWorks" as="span" />
             </Link>
           </div>
         </div>
