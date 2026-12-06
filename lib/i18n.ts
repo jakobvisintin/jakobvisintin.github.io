@@ -1,9 +1,9 @@
 export type Language = "en" | "it" | "sl";
 
-export const languages: Array<{ code: Language; label: string }> = [
-  { code: "en", label: "English" },
-  { code: "it", label: "Italiano" },
-  { code: "sl", label: "Slovenian" },
+export const languages: Array<{ code: Language; label: string; flag: string }> = [
+  { code: "en", label: "English", flag: "🇬🇧" },
+  { code: "sl", label: "Slovenia", flag: "🇸🇮" },
+  { code: "it", label: "Italian", flag: "🇮🇹" },
 ];
 
 const en = {

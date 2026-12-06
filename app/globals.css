@@ -237,18 +237,13 @@ ol {
 .lang-flag {
   display: flex;
   align-items: center;
+  font-size: 14px;
+  line-height: 1;
 }
 
-.flag {
-  display: block;
-  width: 18px;
-  height: auto;
-  border-radius: 2px;
-  box-shadow: 0 0 0 1px rgba(236, 234, 227, 0.18);
-}
-
-.lang-option .flag {
-  width: 24px;
+.lang-option-flag {
+  font-size: 16px;
+  line-height: 1;
 }
 
 .lang-menu {

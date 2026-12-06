@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
-import Flag from "@/components/Flag";
 import { languages } from "@/lib/i18n";
 
 export default function LanguageSwitcher() {
@@ -44,7 +43,7 @@ export default function LanguageSwitcher() {
           <path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z" />
         </svg>
         <span className="lang-flag" aria-hidden="true">
-          <Flag code={current?.code ?? "en"} />
+          {current?.flag}
         </span>
       </button>
       {open ? (
@@ -62,7 +61,7 @@ export default function LanguageSwitcher() {
               aria-pressed={l.code === lang}
             >
               <span>{l.label}</span>
-              <Flag code={l.code} />
+              <span className="lang-option-flag" aria-hidden="true">{l.flag}</span>
             </button>
           ))}
         </div>
