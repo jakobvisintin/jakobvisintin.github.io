@@ -117,6 +117,10 @@ ol {
   text-transform: uppercase;
   line-height: 0.88;
   letter-spacing: -0.01em;
+  transform: skewY(clamp(-1.1deg, calc(var(--scroll-velocity, 0) * -0.05deg), 1.1deg))
+    scaleX(clamp(0.995, calc(1 + var(--scroll-velocity, 0) * 0.001), 1.015));
+  transform-origin: left center;
+  transition: transform 0.18s linear;
 }
 
 .eyebrow-row {
@@ -867,27 +871,38 @@ ol {
 .slideshow {
   position: relative;
   width: 100%;
-  height: 100svh;
-  min-height: 480px;
-  overflow: hidden;
-  background: var(--black);
 }
 
-.slideshow-slide {
+.slideshow-stage {
+  position: relative;
+}
+
+.slideshow-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 18px);
+}
+
+.slideshow-cell {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--charcoal);
+}
+
+.slideshow-cell img {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .slideshow-dots {
-  position: absolute;
-  bottom: 36px;
-  left: 0;
-  right: 0;
+  margin-top: 22px;
   display: flex;
   justify-content: center;
   gap: 10px;
-  z-index: 2;
 }
 
 .slideshow-dot {
@@ -953,6 +968,77 @@ ol {
 
   .slideshow-arrow.is-next {
     right: 10px;
+  }
+}
+
+/* ---------- Album showcase (hover-activated slideshows) ---------- */
+
+.album-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+}
+
+.album-showcase-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.album-showcase-word {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  color: var(--offwhite);
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.35;
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+}
+
+.album-showcase-word .display {
+  font-size: clamp(40px, 6vw, 96px);
+  line-height: 1;
+}
+
+.album-showcase-word.is-active {
+  opacity: 1;
+  transform: translateX(10px);
+}
+
+.album-showcase-slides {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.album-showcase-cell {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--black);
+}
+
+.album-showcase-cell img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .album-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .album-showcase-word .display {
+    font-size: clamp(36px, 10vw, 64px);
   }
 }
 
@@ -1496,5 +1582,10 @@ html.is-screenshot-blocked .album-protected {
 
   .marquee:hover .marquee-track {
     animation-play-state: auto;
+  }
+
+  .display {
+    transform: none !important;
+    transition: none;
   }
 }

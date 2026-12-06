@@ -166,13 +166,13 @@ export const theJerseys: GalleryImage[] = [
  */
 export const topImages: GalleryImage[] = [
   { src: "/photos/Jadran/img0948.jpg", alt: "Basketball photography — Jadran, arena atmosphere", caption: "Jadran — arena atmosphere", ratio: "16/9" },
-  { src: "/photos/Jadran/img0966.jpg", alt: "Basketball photography — Jadran, team moments", caption: "Jadran — team moments", ratio: "16/9" },
-  { src: "/photos/Jadran/img0771.jpg", alt: "Basketball photography — Jadran, competition", caption: "Jadran — competition", ratio: "16/9" },
   { src: "/photos/Dom/img0253.jpg", alt: "Basketball photography — Dom, behind the scenes", caption: "Dom — behind the scenes", ratio: "16/9" },
-  { src: "/photos/Dom/img0364.jpg", alt: "Basketball photography — Dom, details", caption: "Dom — details", ratio: "16/9" },
-  { src: "/photos/Dom/img0227.jpg", alt: "Basketball photography — Dom, behind the scenes", caption: "Dom — behind the scenes", ratio: "16/9" },
   { src: "/photos/Buducnost/s1970.jpg", alt: "Basketball photography — Buducnost, emotions", caption: "Buducnost — emotions", ratio: "16/9" },
+  { src: "/photos/Jadran/img0966.jpg", alt: "Basketball photography — Jadran, team moments", caption: "Jadran — team moments", ratio: "16/9" },
+  { src: "/photos/Dom/img0364.jpg", alt: "Basketball photography — Dom, details", caption: "Dom — details", ratio: "16/9" },
   { src: "/photos/Buducnost/s2053.jpg", alt: "Basketball photography — Buducnost, behind the scenes", caption: "Buducnost — behind the scenes", ratio: "16/9" },
+  { src: "/photos/Jadran/img0771.jpg", alt: "Basketball photography — Jadran, competition", caption: "Jadran — competition", ratio: "16/9" },
+  { src: "/photos/Dom/img0227.jpg", alt: "Basketball photography — Dom, behind the scenes", caption: "Dom — behind the scenes", ratio: "16/9" },
   { src: "/photos/Buducnost/s2151.jpg", alt: "Basketball photography — Buducnost, human stories", caption: "Buducnost — human stories", ratio: "16/9" },
 ];
 
@@ -199,3 +199,34 @@ export const thePersonal: GalleryImage[] = [
   { src: "/photos/Buducnost/s2362.jpg", alt: "Basketball photography — personal", caption: "Personal — rituals before the noise", ratio: "4/5" },
   { src: "/photos/Buducnost/s2372.jpg", alt: "Basketball photography — personal", caption: "Personal — rituals before the noise", ratio: "4/5" },
 ];
+
+/**
+ * Hover-activated album slideshows on the home page.
+ * Deliberately uses images that do not appear elsewhere on the home page.
+ */
+export const albumSlides: Record<string, GalleryImage[]> = {
+  jadran: [
+    { src: "/photos/Jadran/img0512.jpg", alt: "Basketball photography — Jadran" },
+    { src: "/photos/Jadran/img0540.jpg", alt: "Basketball photography — Jadran" },
+    { src: "/photos/Jadran/img0614.jpg", alt: "Basketball photography — Jadran" },
+    { src: "/photos/Jadran/img0654.jpg", alt: "Basketball photography — Jadran" },
+    { src: "/photos/Jadran/img0689.jpg", alt: "Basketball photography — Jadran" },
+    { src: "/photos/Jadran/img0704.jpg", alt: "Basketball photography — Jadran" },
+  ],
+  dom: [
+    { src: "/photos/Dom/img0074.jpg", alt: "Basketball photography — Dom" },
+    { src: "/photos/Dom/img0095.jpg", alt: "Basketball photography — Dom" },
+    { src: "/photos/Dom/img0130.jpg", alt: "Basketball photography — Dom" },
+    { src: "/photos/Dom/img0145.jpg", alt: "Basketball photography — Dom" },
+    { src: "/photos/Dom/img0152.jpg", alt: "Basketball photography — Dom" },
+    { src: "/photos/Dom/img0191.jpg", alt: "Basketball photography — Dom" },
+  ],
+  buducnost: [
+    { src: "/photos/Buducnost/s1930.jpg", alt: "Basketball photography — Buducnost" },
+    { src: "/photos/Buducnost/s1934.jpg", alt: "Basketball photography — Buducnost" },
+    { src: "/photos/Buducnost/s1949.jpg", alt: "Basketball photography — Buducnost" },
+    { src: "/photos/Buducnost/s1979.jpg", alt: "Basketball photography — Buducnost" },
+    { src: "/photos/Buducnost/s1989.jpg", alt: "Basketball photography — Buducnost" },
+    { src: "/photos/Buducnost/s2028.jpg", alt: "Basketball photography — Buducnost" },
+  ],
+};

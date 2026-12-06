@@ -1,29 +1,39 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import type { GalleryImage } from "@/lib/projects";
 import { asset } from "@/lib/asset";
 
 interface SlideshowProps {
   images: GalleryImage[];
   interval?: number;
+  /** How many images are visible side by side. */
+  visibleCount?: number;
 }
 
-export default function Slideshow({ images, interval = 6000 }: SlideshowProps) {
+export default function Slideshow({
+  images,
+  interval = 3000,
+  visibleCount = 3,
+}: SlideshowProps) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const current = images[index];
 
   useEffect(() => {
     if (paused || images.length < 2) return;
-    const t = window.setInterval(() => {
+    const timer = window.setInterval(() => {
       setIndex((i) => (i + 1) % images.length);
     }, interval);
-    return () => window.clearInterval(t);
+    return () => window.clearInterval(timer);
   }, [paused, images.length, interval]);
 
-  if (!current) return null;
+  if (!images.length) return null;
+
+  const visible = Array.from(
+    { length: Math.min(visibleCount, images.length) },
+    (_, offset) => images[(index + offset) % images.length],
+  );
 
   return (
     <div
@@ -31,18 +41,42 @@ export default function Slideshow({ images, interval = 6000 }: SlideshowProps) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <motion.div
-        key={current.src}
-        className="slideshow-slide"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className="photo-fill">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={asset(current.src)} alt={current.alt} className="photo-img" />
+      <div className="slideshow-stage">
+        <div className="slideshow-row">
+          {visible.map((image, slot) => (
+            <div className="slideshow-cell" key={slot}>
+              <AnimatePresence>
+                <motion.img
+                  key={image.src}
+                  src={asset(image.src)}
+                  alt={image.alt}
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </AnimatePresence>
+            </div>
+          ))}
         </div>
-      </motion.div>
+
+        <button
+          type="button"
+          className="slideshow-arrow is-prev"
+          onClick={() => setIndex((i) => (i - 1 + images.length) % images.length)}
+          aria-label="Previous image"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          className="slideshow-arrow is-next"
+          onClick={() => setIndex((i) => (i + 1) % images.length)}
+          aria-label="Next image"
+        >
+          →
+        </button>
+      </div>
 
       <div className="slideshow-dots">
         {images.map((image, i) => (
@@ -55,23 +89,6 @@ export default function Slideshow({ images, interval = 6000 }: SlideshowProps) {
           />
         ))}
       </div>
-
-      <button
-        type="button"
-        className="slideshow-arrow is-prev"
-        onClick={() => setIndex((i) => (i - 1 + images.length) % images.length)}
-        aria-label="Previous image"
-      >
-        ←
-      </button>
-      <button
-        type="button"
-        className="slideshow-arrow is-next"
-        onClick={() => setIndex((i) => (i + 1) % images.length)}
-        aria-label="Next image"
-      >
-        →
-      </button>
     </div>
   );
 }

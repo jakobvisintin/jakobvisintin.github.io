@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import Photo from "@/components/Photo";
 import Slideshow from "@/components/Slideshow";
+import AlbumShowcase from "@/components/AlbumShowcase";
 import SectionHeading from "@/components/SectionHeading";
 import { albums, topImages } from "@/lib/projects";
 import { photographer } from "@/lib/site";
@@ -84,38 +84,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ————— 02 · The Stories ————— */}
-      <section className="section section-charcoal" id="stories">
-        <div className="container">
-          <SectionHeading
-            label="section.theStories"
-            before="home.theStories.before"
-            accent="home.theStories.accent"
-          />
-
-          <div className="intro-split">
-            <Photo
-              src="/photos/Dom/img0346.jpg"
-              alt="Basketball photography — quiet moment before the storm"
-              ratio="2/3"
-            />
-            <div>
-              <p
-                className="serif-accent"
-                style={{ fontSize: "clamp(28px, 3.6vw, 62px)", lineHeight: 1.15, marginBottom: 28 }}
-              >
-                Every possession has a before and after. The dunk is the sentence.
-                The silence around it is the story.
-              </p>
-              <p style={{ color: "var(--grey)", maxWidth: 460, fontSize: 15, lineHeight: 1.8 }}>
-                I spend as much time listening to people as I do shooting. The
-                emotions — the doubt, the joy, the exhaustion — live outside the
-                highlight reel.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ————— Albums showcase ————— */}
+      <AlbumShowcase />
 
       {/* ————— Selected Works ————— */}
       <section className="section section-black" id="works">
@@ -163,22 +133,6 @@ export default function Home() {
               The Works
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* ————— Personal statement ————— */}
-      <section className="section section-charcoal">
-        <div className="container">
-          <p
-            className="serif-accent"
-            style={{ fontSize: "clamp(36px, 5.6vw, 96px)", lineHeight: 1.12, maxWidth: 1100 }}
-          >
-            “I don&apos;t photograph basketball. I photograph what it feels like
-            to fly.”
-          </p>
-          <p style={{ marginTop: 40, color: "var(--grey)", maxWidth: 560, fontSize: 15, lineHeight: 1.8 }}>
-            — {photographer.firstName}, the photographer
-          </p>
         </div>
       </section>
 

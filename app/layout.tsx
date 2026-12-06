@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import Nav from "@/components/Nav";
 import PageTransition from "@/components/PageTransition";
 import Footer from "@/components/Footer";
+import ScrollTitles from "@/components/ScrollTitles";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { asset } from "@/lib/asset";
 
@@ -84,6 +85,7 @@ export default function RootLayout({
     >
       <body>
         <LanguageProvider>
+          <ScrollTitles />
           <Nav />
           <PageTransition>{children}</PageTransition>
           <Footer />

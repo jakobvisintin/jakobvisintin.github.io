@@ -2,7 +2,7 @@ export type Language = "en" | "it" | "sl";
 
 export const languages: Array<{ code: Language; label: string; flag: string }> = [
   { code: "en", label: "English", flag: "🇬🇧" },
-  { code: "sl", label: "Slovenia", flag: "🇸🇮" },
+  { code: "sl", label: "Slovenian", flag: "🇸🇮" },
   { code: "it", label: "Italian", flag: "🇮🇹" },
 ];
 
