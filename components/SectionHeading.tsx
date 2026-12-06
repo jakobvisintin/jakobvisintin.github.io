@@ -1,20 +1,29 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useLanguage } from "@/components/LanguageProvider";
+import type { TranslationKey } from "@/lib/i18n";
 
 interface SectionHeadingProps {
-  index: string;
-  label: string;
-  title: ReactNode;
+  label: TranslationKey;
+  before?: TranslationKey;
+  accent?: TranslationKey;
 }
 
-export default function SectionHeading({ index, label, title }: SectionHeadingProps) {
+export default function SectionHeading({ label, before, accent }: SectionHeadingProps) {
+  const { t } = useLanguage();
+
   return (
     <div className="section-head">
       <div className="label">
-        <span>
-          {index} — {label}
-        </span>
+        <span>{t(label)}</span>
       </div>
-      <h2 className="display section-title">{title}</h2>
+      {before && accent ? (
+        <h2 className="display section-title">
+          {t(before)} <span className="outline">{t(accent)}</span>
+        </h2>
+      ) : (
+        <h2 className="display section-title">{t(label)}</h2>
+      )}
     </div>
   );
 }

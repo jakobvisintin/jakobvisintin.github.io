@@ -9,7 +9,8 @@ interface PhotoProps {
   alt: string;
   caption?: string;
   meta?: string;
-  ratio?: ImageRatio;
+  /** Fixed aspect box, or "auto" to let the image keep its natural, uncropped height. */
+  ratio?: ImageRatio | "auto";
   className?: string;
   priority?: boolean;
   interactive?: boolean;
@@ -53,13 +54,13 @@ export default function Photo({
       }
       aria-label={interactive && onOpen ? "Open image viewer" : undefined}
     >
-      <div className={`photo-media r-${ratio.replace("/", "-")}`}>
+      <div className={`photo-media ${ratio === "auto" ? "" : `r-${ratio.replace("/", "-")}`}`}>
         <motion.div
           initial={{ opacity: 0, scale: 1.08, y: 40 }}
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
           viewport={{ once: true, margin: "-6% 0px" }}
           transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-          className="photo-fill"
+          className={ratio === "auto" ? "photo-natural" : "photo-fill"}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

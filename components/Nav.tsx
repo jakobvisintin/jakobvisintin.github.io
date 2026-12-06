@@ -6,12 +6,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Monogram from "@/components/Monogram";
-import SoundToggle from "@/components/SoundToggle";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useLanguage } from "@/components/LanguageProvider";
+import type { TranslationKey } from "@/lib/i18n";
 import { navLinks } from "@/lib/site";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const { t } = useLanguage();
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -29,9 +32,9 @@ export default function Nav() {
     <>
       <header className={`nav ${open ? "is-menu-open" : ""}`}>
         <div className="container nav-inner">
-          <Link href="/" className="nav-logo" aria-label="The Last Frame — home">
+          <Link href="/" className="nav-logo" aria-label="Jakob Visintin — home">
             <Monogram />
-            <span>The Last Frame</span>
+            <span>Jakob Visintin</span>
           </Link>
 
           <nav className="nav-links" aria-label="Primary">
@@ -41,15 +44,15 @@ export default function Nav() {
                 href={link.href}
                 className={`nav-link ${pathname === link.href ? "is-active" : ""}`}
               >
-                {link.label}
+                {t(link.label)}
               </Link>
             ))}
           </nav>
 
           <div className="nav-right">
-            <SoundToggle />
+            <LanguageSwitcher />
             <Link href="/contact" className="nav-contact">
-              Contact
+              {t("nav.contact")}
             </Link>
             <button
               type="button"
@@ -71,15 +74,15 @@ export default function Nav() {
 }
 
 const menuEntries = [
-  { href: "/the-game", label: "The Game", index: "01" },
-  { href: "/stories", label: "The Stories", index: "02" },
-  { href: "/selected-works", label: "Works", index: "03" },
-  { href: "/portraits", label: "Portraits", index: "04" },
-  { href: "/about", label: "About", index: "05" },
-  { href: "/contact", label: "Contact", index: "06" },
+  { href: "/", key: "menu.home" },
+  { href: "/selected-works", key: "menu.myWork" },
+  { href: "/about", key: "menu.aboutMe" },
+  { href: "/contact", key: "menu.contact" },
 ];
 
 function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useLanguage();
+
   return (
     <AnimatePresence>
       {open ? (
@@ -104,17 +107,13 @@ function MenuOverlay({ open, onClose }: { open: boolean; onClose: () => void }) 
                   style={{ "--i": i } as CSSProperties}
                 >
                   <span className="menu-link-inner">
-                    <span className="menu-index">{entry.index}</span>
-                    <span className="menu-label">{entry.label}</span>
-                    <span className="menu-arrow" aria-hidden="true">
-                      →
-                    </span>
+                    <span className="menu-label">{t(entry.key as TranslationKey)}</span>
                   </span>
                 </Link>
               ))}
             </nav>
             <div className="menu-footer">
-              <a href="/contact">hello@jakob.photo</a>
+              <a href="/contact">jakob.visintin.dev@gmail.com</a>
               <span>Available for commissions</span>
             </div>
           </div>

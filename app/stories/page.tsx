@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { theStoryCategories } from "@/lib/projects";
+import Localized from "@/components/Localized";
 import Gallery from "@/components/Gallery";
 
 export const metadata: Metadata = {
-  title: "The Stories",
+  title: "The Moments",
   description:
-    "Documentary basketball photography — portraits, emotions, details and behind-the-scenes human stories.",
+    "Documentary basketball photography — emotions, details and behind-the-scenes human stories.",
 };
 
 export default function Stories() {
@@ -16,18 +17,18 @@ export default function Stories() {
         style={{ paddingTop: "calc(var(--nav-h) + 40px)" }}
       >
         <div className="container">
-          <h1
+          <Localized
+            k="section.theStories"
+            as="h1"
             className="display"
             style={{ fontSize: "clamp(80px, 14vw, 280px)", marginBottom: 40 }}
-          >
-            The Stories
-          </h1>
-          <p
+          />
+          <Localized
+            k="stories.subtitle"
+            as="p"
             className="serif-accent"
             style={{ fontSize: "clamp(24px, 3vw, 48px)", marginBottom: 56 }}
-          >
-            The moments between the moments.
-          </p>
+          />
         </div>
         <div className="container">
           <Gallery

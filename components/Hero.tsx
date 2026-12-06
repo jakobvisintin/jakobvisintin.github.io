@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { photographer } from "@/lib/site";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function Hero() {
   const ref = useRef<HTMLElement | null>(null);
@@ -14,6 +15,7 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
   const imgY = useTransform(scrollYProgress, [0, 1], [0, 150]);
+  const { t } = useLanguage();
 
   const name = photographer.fullName.toUpperCase();
 
@@ -27,7 +29,7 @@ export default function Hero() {
           style={{ position: "absolute", inset: 0 }}
         >
           <Image
-            src="/photos/img0593.jpg"
+            src="/photos/Jadran/img0593.jpg"
             alt={`Cinematic basketball action photograph — ${photographer.fullName}`}
             fill
             priority
@@ -40,7 +42,7 @@ export default function Hero() {
 
       <div className="hero-top">
         <span className="label">Basketball Photography</span>
-        <span className="label">Portfolio — MMXXV</span>
+        <span className="label">{photographer.location}</span>
       </div>
 
       <div className="hero-content">
@@ -51,10 +53,7 @@ export default function Hero() {
         </h1>
 
         <div className="hero-meta">
-          <p className="hero-sub">
-            Cinematic stills from the world of basketball — the speed, the silence,
-            the flight.
-          </p>
+          <p className="hero-sub">{t("hero.subtitle")}</p>
           <div className="scroll-cue">
             <span>Scroll</span>
             <div className="scroll-line" />

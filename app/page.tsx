@@ -2,24 +2,35 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import Intro from "@/components/Intro";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
 import Photo from "@/components/Photo";
+import Slideshow from "@/components/Slideshow";
 import SectionHeading from "@/components/SectionHeading";
-import { projects } from "@/lib/projects";
+import { albums, topImages } from "@/lib/projects";
 import { photographer } from "@/lib/site";
+import { useLanguage } from "@/components/LanguageProvider";
 
 export default function Home() {
-  const [introOpen, setIntroOpen] = useState(true);
+  const { t } = useLanguage();
 
   return (
     <>
-      {introOpen ? <Intro onDone={() => setIntroOpen(false)} /> : null}
       <Hero />
 
-      <Marquee />
+      {/* ————— 00 · Top Images ————— */}
+      <section className="section section-black" id="top-images" style={{ paddingTop: "calc(var(--nav-h) + 40px)", paddingBottom: 0 }}>
+        <div className="container">
+          <div className="section-head" style={{ marginBottom: 40 }}>
+            <div className="label">
+              <span>Top Images</span>
+            </div>
+            <h2 className="display section-title" style={{ fontSize: "clamp(48px, 7vw, 140px)" }}>
+              The frames that matter
+            </h2>
+          </div>
+          <Slideshow images={topImages} />
+        </div>
+      </section>
 
       {/* ————— 00 · The Photographer ————— */}
       <section className="section section-black" id="photographer">
@@ -34,8 +45,7 @@ export default function Home() {
               marginBottom: "clamp(40px, 6vh, 80px)",
             }}
           >
-            <span className="label">00 — The Photographer</span>
-            <span className="label">Est. MMXXV</span>
+            <span className="label">{t("section.photographer")}</span>
           </div>
 
           <div className="intro-split">
@@ -43,20 +53,14 @@ export default function Home() {
               className="display serif-accent"
               style={{ fontSize: "clamp(42px, 6.4vw, 108px)" }}
             >
-              The game is chaos.
+              {t("home.photographer.chaos")}
               <br />
-              The moments are{" "}
-              <span style={{ fontSize: "1.22em" }}>quiet.</span>
+              <span style={{ fontSize: "1.22em" }}>{t("home.photographer.quiet")}.</span>
             </h2>
             <div>
               <p
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  fontStyle: "italic",
-                  fontSize: "clamp(22px, 2.6vw, 40px)",
-                  lineHeight: 1.25,
-                  marginBottom: 32,
-                }}
+                className="serif-accent"
+                style={{ fontSize: "clamp(22px, 2.6vw, 40px)", lineHeight: 1.25, marginBottom: 32 }}
               >
                 Two years ago I picked up a camera. Today I chase the moments
                 nobody else sees.
@@ -71,78 +75,11 @@ export default function Home() {
 
           <div style={{ marginTop: "clamp(60px, 9vh, 120px)", maxWidth: 560 }}>
             <Photo
-              src="/photos/s1928.jpg"
+              src="/photos/Buducnost/s1928.jpg"
               alt={`Portrait photograph of ${photographer.fullName} — the photographer`}
               ratio="4/5"
-              caption="The photographer — somewhere court-side"
+              caption="Jakob Visintin"
             />
-          </div>
-        </div>
-      </section>
-
-      {/* ————— 01 · The Game ————— */}
-      <section className="section section-black" id="the-game">
-        <div className="container">
-          <SectionHeading
-            index="01"
-            label="The Game"
-            title={
-              <>
-                Built for the <span className="outline">split second</span>
-              </>
-            }
-          />
-
-          <Photo
-            src="/photos/img0386.jpg"
-            alt="Cinematic basketball action photograph"
-            ratio="16/9"
-            caption="The Game — full-bleed action"
-          />
-
-          <div
-            className="two-col"
-            style={{ marginTop: "clamp(40px, 6vw, 80px)" }}
-          >
-            <Photo
-              src="/photos/img0540.jpg"
-              alt="Basketball action photograph during play"
-              caption="The Game — in possession"
-              ratio="3/2"
-            />
-            <Photo
-              src="/photos/img0074.jpg"
-              alt="Basketball flight and action"
-              caption="The Game — flight"
-              ratio="3/2"
-            />
-          </div>
-
-          <div
-            style={{
-              marginTop: "clamp(70px, 10vh, 130px)",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "flex-end",
-              gap: 32,
-              flexWrap: "wrap",
-            }}
-          >
-            <p
-              style={{
-                maxWidth: 520,
-                color: "var(--grey)",
-                fontSize: 15,
-                lineHeight: 1.8,
-              }}
-            >
-              Speed, flight and the split second that decides everything. This is
-              the vocabulary I keep returning to — the spectacle, the silence
-              between movements, the arena holding its breath.
-            </p>
-            <Link href="/the-game" className="btn">
-              The Game — All Action
-            </Link>
           </div>
         </div>
       </section>
@@ -151,21 +88,16 @@ export default function Home() {
       <section className="section section-charcoal" id="stories">
         <div className="container">
           <SectionHeading
-            index="02"
-            label="The Stories"
-            title={
-              <>
-                Quiet in the <span className="outline">chaos</span>
-              </>
-            }
+            label="section.theStories"
+            before="home.theStories.before"
+            accent="home.theStories.accent"
           />
 
           <div className="intro-split">
             <Photo
-              src="/photos/s1928.jpg"
+              src="/photos/Dom/img0260.jpg"
               alt="Basketball photography — quiet moment before the storm"
               ratio="2/3"
-              caption="The Stories — before the storm"
             />
             <div>
               <p
@@ -175,14 +107,11 @@ export default function Home() {
                 Every possession has a before and after. The dunk is the sentence.
                 The silence around it is the story.
               </p>
-              <p style={{ color: "var(--grey)", maxWidth: 460, fontSize: 15, lineHeight: 1.8, marginBottom: 36 }}>
+              <p style={{ color: "var(--grey)", maxWidth: 460, fontSize: 15, lineHeight: 1.8 }}>
                 I spend as much time listening to people as I do shooting. The
                 emotions — the doubt, the joy, the exhaustion — live outside the
                 highlight reel.
               </p>
-              <Link href="/stories" className="btn">
-                The Stories — All Emotion
-              </Link>
             </div>
           </div>
         </div>
@@ -192,59 +121,46 @@ export default function Home() {
       <section className="section section-black" id="works">
         <div className="container">
           <SectionHeading
-            index="03"
-            label="Selected Works"
-            title={
-              <>
-                The frames <span className="outline">that matter</span>
-              </>
-            }
+            label="section.selectedWorks"
+            before="home.selectedWorks.before"
+            accent="home.selectedWorks.accent"
           />
 
-          {projects
-            .filter((p) => p.featured)
-            .map((project) => (
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: "clamp(24px, 4vw, 64px)",
+            }}
+          >
+            {albums.map((album) => (
               <Link
-                key={project.slug}
-                href={`/works/${project.slug}`}
-                className="work-feature"
-                style={{ marginBottom: "clamp(70px, 10vh, 130px)" }}
+                key={album.slug}
+                href={`/my-work/${album.slug}`}
+                className="album-preview"
+                style={{ display: "block", color: "inherit", textDecoration: "none" }}
               >
                 <Photo
-                  src={project.cover}
-                  alt={project.images[0]?.alt ?? project.title}
-                  ratio="16/9"
-                  caption={project.tagline}
+                  src={album.cover}
+                  alt={`Basketball photography — ${album.title} album`}
+                  ratio="2/3"
                 />
-                <div
-                  style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "flex-end",
-                    gap: 32,
-                    flexWrap: "wrap",
-                    marginTop: 32,
-                  }}
+                <h3
+                  className="display"
+                  style={{ fontSize: "clamp(32px, 4vw, 64px)", marginTop: 16 }}
                 >
-                  <div>
-                    <h3
-                      className="display"
-                      style={{ fontSize: "clamp(48px, 7vw, 140px)" }}
-                    >
-                      {project.title}
-                    </h3>
-                    <p style={{ color: "var(--grey)", marginTop: 16, maxWidth: 460 }}>
-                      {project.description}
-                    </p>
-                  </div>
-                  <span className="label">View project</span>
-                </div>
+                  {album.title}
+                </h3>
+                <p style={{ color: "var(--grey)", fontSize: 14, marginTop: 8 }}>
+                  {album.description}
+                </p>
               </Link>
             ))}
+          </div>
 
           <div style={{ textAlign: "center", marginTop: "clamp(60px, 8vh, 100px)" }}>
             <Link href="/selected-works" className="btn">
-              Selected Works — Archive
+              The Works
             </Link>
           </div>
         </div>
@@ -270,14 +186,15 @@ export default function Home() {
       <section className="section section-black cta" id="contact">
         <div className="container">
           <span className="label" style={{ justifyContent: "center" }}>
-            <span>04 — Contact</span>
+            <span>{t("section.contact")}</span>
           </span>
           <h2 className="display cta-title">
-            Have a team.
+            {t("cta.line1")}
             <br />
-            Have an <span style={{ color: "var(--grey)" }}>athlete.</span>
+            {t("cta.before2")} {" "}
+            <span style={{ color: "var(--grey)" }}>{t("cta.accent")}</span>
             <br />
-            Have a story?
+            {t("cta.line3")}
           </h2>
           <p
             style={{
@@ -289,7 +206,7 @@ export default function Home() {
               textAlign: "center",
             }}
           >
-            Commissions, pres shoots, documentary work, brand stories. If it
+            Commissions, press shoots, documentary work, brand stories. If it
             happens in basketball, I want to be there.
           </p>
           <Link href="/contact" className="btn">

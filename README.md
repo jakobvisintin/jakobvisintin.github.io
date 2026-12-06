@@ -1,4 +1,4 @@
-# The Last Frame — Basketball Photography Portfolio
+# Jakob Visintin — Basketball Photography Portfolio
 
 An immersive, cinematic personal portfolio for a basketball photographer —
 built as an editorial-sports experience blending **action** and **story**.
@@ -21,7 +21,7 @@ npm run generate:placeholders  # regenerate placeholder imagery
 
 ## On structure
 
-- `app/` — routes: `/` (home), `/the-game`, `/stories`, `/portraits`, `/about`, `/contact`, `/selected-works`, `/works/[slug]`
+- `app/` — routes: `/` (home), `/the-game`, `/stories`, `/about`, `/contact`, `/selected-works`, `/my-work/[album]`
 - `components/` — Intro, Hero, Marquee, Photo, Gallery, Lightbox, Nav (+fullscreen menu), Cursor, SoundToggle, PageTransition, SectionHeading, Footer, Monogram
 - `lib/` — site identity / content configuration and portfolio content structure
 - `public/photos/` — imagery (placeholders generated into SVG until real photography lands)
@@ -48,4 +48,7 @@ layouts pick up changes automatically from the content layer.
 - Ambient audio via Web Audio API, opt-in toggle, never forced
 - Fullscreen menu overlay (mobile / large screens)
 - Scroll reveals via framer-motion, masked type, marquee, serif editorial accents
+- Dark / light theme switch (persisted, respects system preference)
+- EN / IT / SR translations via language switcher button (persisted)
 - SEO: metadata, Open Graph, sitemap, robots
+- Responsive from 390px up, reduced-motion aware, touch friendly

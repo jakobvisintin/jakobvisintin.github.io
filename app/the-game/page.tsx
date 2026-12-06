@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { theGameCategories } from "@/lib/projects";
+import Localized from "@/components/Localized";
 import Gallery from "@/components/Gallery";
 
 export const metadata: Metadata = {
@@ -16,18 +17,18 @@ export default function TheGame() {
         style={{ paddingTop: "calc(var(--nav-h) + 40px)" }}
       >
         <div className="container">
-          <h1
+          <Localized
+            k="section.theGame"
+            as="h1"
             className="display"
             style={{ fontSize: "clamp(80px, 14vw, 280px)", marginBottom: 40 }}
-          >
-            The Game
-          </h1>
-          <p
+          />
+          <Localized
+            k="theGame.subtitle"
+            as="p"
             className="serif-accent"
             style={{ fontSize: "clamp(24px, 3vw, 48px)", marginBottom: 56 }}
-          >
-            Where the frame belongs to the moment itself.
-          </p>
+          />
         </div>
         <div className="container">
           <Gallery

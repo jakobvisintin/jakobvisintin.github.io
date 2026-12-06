@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { photographer, contact } from "@/lib/site";
+import Localized from "@/components/Localized";
+import WordBackground from "@/components/WordBackground";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The photographer behind The Last Frame — the passion, the approach and the ambition to shoot for professional basketball.",
+    "Jakob Visintin — the photographer's passion, approach and ambition to shoot for professional basketball.",
 };
 
 export default function About() {
@@ -13,11 +15,12 @@ export default function About() {
     <>
       <section
         className="section section-black"
-        style={{ paddingTop: "calc(var(--nav-h) + 40px)" }}
+        style={{ paddingTop: "calc(var(--nav-h) + 40px)", position: "relative" }}
       >
-        <div className="container">
+        <WordBackground />
+        <div className="container" style={{ position: "relative" }}>
           <p className="label" style={{ marginBottom: 32 }}>
-            <span>04 — About</span>
+            <Localized k="section.about" as="span" />
           </p>
           <h1
             className="display"
@@ -25,12 +28,26 @@ export default function About() {
           >
             {photographer.fullName.toUpperCase()}
           </h1>
-          <p
+          <Localized
+            k="about.subtitle"
+            as="p"
             className="serif-accent"
             style={{ fontSize: "clamp(24px, 3vw, 48px)", maxWidth: 820 }}
-          >
-            The game is chaos. The moments are quiet.
-          </p>
+          />
+          <div style={{ display: "flex", gap: 56, flexWrap: "wrap", marginTop: 48, maxWidth: 900 }}>
+            <div>
+              <p className="label" style={{ marginBottom: 14 }}>
+                <Localized k="about.zone" as="span" />
+              </p>
+              <p style={{ fontSize: 14, color: "var(--offwhite)" }}>{photographer.location}</p>
+            </div>
+            <div>
+              <p className="label" style={{ marginBottom: 14 }}>
+                <Localized k="about.age" as="span" />
+              </p>
+              <p style={{ fontSize: 14, color: "var(--offwhite)" }}>{photographer.age} Years Old</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -49,6 +66,20 @@ export default function About() {
             <p style={{ color: "var(--grey)", lineHeight: 1.8, fontSize: 15 }}>
               I&apos;m not here to make you forget the beginning. The beginning is
               the point.
+            </p>
+          </div>
+
+          <div className="about-block">
+            <p className="label" style={{ marginBottom: 28 }}>
+              <span>The First Camera</span>
+            </p>
+            <p style={{ fontSize: "clamp(20px, 2.4vw, 32px)", lineHeight: 1.6, marginBottom: 28 }}>
+              I got my first camera for a really low price — and it changed
+              everything. What began as a cheap tool with a borrowed lens became the
+              camera I still trust when the moment matters most.
+            </p>
+            <p style={{ color: "var(--grey)", lineHeight: 1.8, fontSize: 15 }}>
+              The first camera was not expensive. That was the point.
             </p>
           </div>
 

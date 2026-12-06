@@ -1,7 +1,7 @@
 {
   "name": "the-last-frame",
   "version": "1.0.0",
-  "description": "The Last Frame — an immersive, cinematic basketball photography portfolio",
+  "description": "Jakob Visintin — an immersive, cinematic basketball photography portfolio",
   "main": "index.js",
   "scripts": {
     "dev": "next dev",

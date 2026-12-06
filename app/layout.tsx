@@ -4,8 +4,8 @@ import "./globals.css";
 import type { CSSProperties } from "react";
 import Nav from "@/components/Nav";
 import PageTransition from "@/components/PageTransition";
-import Cursor from "@/components/Cursor";
 import Footer from "@/components/Footer";
+import { LanguageProvider } from "@/components/LanguageProvider";
 
 const anton = Anton({
   subsets: ["latin"],
@@ -25,32 +25,32 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.thelastframe.photo"),
+  metadataBase: new URL("https://jakobvisintin.github.io/photography-portfolio"),
   title: {
-    default: "The Last Frame — Basketball Photography",
-    template: "%s — The Last Frame",
+    default: "Jakob Visintin — Basketball Photography",
+    template: "%s — Jakob Visintin",
   },
   description:
-    "Cinematic basketball photography by Jakob. Action, atmosphere and intimate stories from the world of basketball.",
+    "Cinematic basketball photography by Jakob Visintin. Action, atmosphere and intimate stories from the world of basketball.",
   keywords: [
     "basketball photography",
     "sports photography",
     "cinematic photography",
-    "player portraits",
+    "player stories",
   ],
-  authors: [{ name: "Jakob" }],
-  creator: "Jakob",
+  authors: [{ name: "Jakob Visintin" }],
+  creator: "Jakob Visintin",
   openGraph: {
-    title: "The Last Frame — Basketball Photography",
+    title: "Jakob Visintin — Basketball Photography",
     description:
       "Cinematic basketball photography — action, atmosphere and intimate stories.",
     type: "website",
-    siteName: "The Last Frame",
+    siteName: "Jakob Visintin",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Last Frame — Basketball Photography",
+    title: "Jakob Visintin — Basketball Photography",
     description:
       "Cinematic basketball photography — action, atmosphere and intimate stories.",
   },
@@ -82,10 +82,11 @@ export default function RootLayout({
       }
     >
       <body>
-        <Nav />
-        <Cursor />
-        <PageTransition>{children}</PageTransition>
-        <Footer />
+        <LanguageProvider>
+          <Nav />
+          <PageTransition>{children}</PageTransition>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { contact, socials, photographer } from "@/lib/site";
+import Localized from "@/components/Localized";
+import WordBackground from "@/components/WordBackground";
+import InstagramCard from "@/components/InstagramCard";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -10,17 +13,21 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <section className="section section-black cta" id="contact">
-      <div className="container">
+    <section className="section section-black cta" id="contact" style={{ position: "relative" }}>
+      <WordBackground />
+      <div className="container" style={{ position: "relative" }}>
         <span className="label" style={{ justifyContent: "center" }}>
-          <span>04 — Contact</span>
+          <span>Contact</span>
         </span>
         <h2 className="display cta-title">
-          Have a team.
+          <Localized k="cta.line1" as="span" />
           <br />
-          Have an <span style={{ color: "var(--grey)" }}>athlete.</span>
+          <span style={{ color: "var(--grey)" }}>
+            <Localized k="cta.before2" as="span" />{" "}
+            <Localized k="cta.accent" as="span" />
+          </span>
           <br />
-          Have a story?
+          <Localized k="cta.line3" as="span" />
         </h2>
         <p
           style={{
@@ -82,20 +89,25 @@ export default function Contact() {
           <p className="label" style={{ justifyContent: "center", marginBottom: 28 }}>
             <span>Elsewhere</span>
           </p>
-          <ul style={{ display: "flex", gap: 32, justifyContent: "center", flexWrap: "wrap" }}>
-            {socials.map((social) => (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ fontSize: 12, letterSpacing: "0.24em", textTransform: "uppercase", color: "var(--offwhite)", borderBottom: "1px solid var(--line)", paddingBottom: 6 }}
-                >
-                  {social.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}>
+            <InstagramCard />
+            <ul style={{ display: "flex", gap: 28, justifyContent: "center", flexWrap: "wrap" }}>
+              {socials
+                .filter((social) => social.label !== "Instagram")
+                .map((social) => (
+                  <li key={social.label}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="social-link"
+                    >
+                      {social.label}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </div>
         </div>
       </div>
     </section>

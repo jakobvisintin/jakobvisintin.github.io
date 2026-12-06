@@ -8,14 +8,24 @@ import type { GalleryImage } from "@/lib/projects";
 interface GalleryProps {
   images: GalleryImage[];
   firstFullBleed?: boolean;
+  variant?: "grid" | "vertical";
+  /** Optional full album used by the lightbox — clicking a teaser opens the whole album. */
+  album?: GalleryImage[];
 }
 
-export default function Gallery({ images, firstFullBleed = false }: GalleryProps) {
+export default function Gallery({ images, firstFullBleed = false, variant = "vertical", album }: GalleryProps) {
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const lightImages = album ?? images;
+
+  const openIndex = (i: number) => {
+    if (!album) return i;
+    const found = album.findIndex((a) => a.src === images[i]?.src);
+    return found === -1 ? i : found;
+  };
 
   return (
     <>
-      <div className={`gallery-grid ${firstFullBleed ? "has-fullbleed" : ""}`}>
+      <div className={`gallery-grid ${firstFullBleed ? "has-fullbleed" : ""} ${variant === "vertical" ? "is-vertical" : ""}`}>
         {images.map((image, i) => (
           <Photo
             key={`${image.src}-${i}`}
@@ -26,13 +36,13 @@ export default function Gallery({ images, firstFullBleed = false }: GalleryProps
             ratio={image.ratio}
             interactive
             cursor="view"
-            onOpen={() => setLightbox(i)}
+            onOpen={() => setLightbox(openIndex(i))}
           />
         ))}
       </div>
       {lightbox !== null ? (
         <Lightbox
-          images={images}
+          images={lightImages}
           index={lightbox}
           onClose={() => setLightbox(null)}
           onNavigate={setLightbox}

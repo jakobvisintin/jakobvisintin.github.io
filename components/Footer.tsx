@@ -1,43 +1,31 @@
 import Link from "next/link";
 
+const footerLinks = [
+  { href: "/", label: "Home" },
+  { href: "/selected-works", label: "My Work" },
+  { href: "/about", label: "About Me" },
+  { href: "/contact", label: "Contact" },
+];
+
 export default function Footer() {
+  const year = new Date().getFullYear();
+
   return (
     <footer className="footer">
       <div className="container">
-        <Link href="/" className="footer-big" aria-label="Back to top">
-          The Last Frame
-        </Link>
-        <div className="footer-grid">
-          <div>
-            <p className="label">The Last Frame</p>
-            <p style={{ marginTop: 16, maxWidth: 420, color: "var(--grey)", fontSize: 14 }}>
-              Cinematic basketball photography. Action, atmosphere and intimate
-              stories from the world of basketball.
-            </p>
-          </div>
-          <nav aria-label="Footer">
-            <ul style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
-              <li>
-                <Link href="/the-game" style={{ fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--offwhite)" }}>
-                  The Game
+        <nav aria-label="Footer">
+          <ul style={{ display: "flex", gap: 28, flexWrap: "wrap" }}>
+            {footerLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="footer-link">
+                  {link.label}
                 </Link>
               </li>
-              <li>
-                <Link href="/stories" style={{ fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--offwhite)" }}>
-                  The Stories
-                </Link>
-              </li>
-              <li>
-                <Link href="/selected-works" style={{ fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--offwhite)" }}>
-                  Works
-                </Link>
-              </li>
-            </ul>
-          </nav>
-        </div>
+            ))}
+          </ul>
+        </nav>
         <div className="footer-bottom">
-          <span>© MMXXV The Last Frame. All rights reserved.</span>
-          <span>Made with obsession.</span>
+          <span>© {year} Jakob Visintin. All rights reserved.</span>
         </div>
       </div>
     </footer>
