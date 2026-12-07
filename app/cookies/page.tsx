@@ -26,9 +26,6 @@ export default function Cookies() {
           Slovenian).
         </li>
         <li>
-          <code>tlf-text-size</code> — whether you enabled larger text.
-        </li>
-        <li>
           <code>tlf-cookie-notice</code> — remembers that you closed this notice.
         </li>
         <li>

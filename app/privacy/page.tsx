@@ -30,9 +30,9 @@ export default function Privacy() {
       </p>
       <ul>
         <li>
-          <strong>Preferences stored on your device.</strong> Your language choice
-          and text-size choice are saved in your browser&apos;s local storage. They
-          stay on your device and are never sent to me. See the Cookie Policy.
+          <strong>Preferences stored on your device.</strong> Your language
+          choice is saved in your browser&apos;s local storage. It stays on
+          your device and is never sent to me. See the Cookie Policy.
         </li>
         <li>
           <strong>Technical data from hosting.</strong> The site is served through

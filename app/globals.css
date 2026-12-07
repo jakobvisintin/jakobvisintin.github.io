@@ -453,23 +453,6 @@ ol {
   display: none;
 }
 
-.nav-contact {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  border: 1px solid var(--offwhite);
-  border-radius: 999px;
-  padding: 12px 22px;
-  transition: background 0.4s, color 0.4s, border-color 0.4s;
-}
-
-.nav-contact:hover {
-  background: var(--white);
-  color: var(--black);
-  border-color: var(--white);
-}
-
 .burger {
   display: none;
   background: none;
@@ -1896,10 +1879,6 @@ html.is-screenshot-blocked .album-protected {
     font-size: 18px;
   }
 
-  .nav-contact {
-    display: none;
-  }
-
   .nav-logo span {
     display: none;
   }
@@ -1925,30 +1904,30 @@ html.is-screenshot-blocked .album-protected {
   }
 }
 
-/* ---------- Text size ---------- */
+/* ---------- Floating contact button ---------- */
 
-.text-size-btn {
-  font-family: var(--font-display);
-  font-size: 13px;
-  letter-spacing: 0.04em;
+.contact-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9550;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--offwhite);
+  color: var(--black);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s var(--ease-out), background 0.3s var(--ease-out),
+    color 0.3s var(--ease-out);
 }
 
-.text-size-sample {
-  font-family: var(--font-display);
-  line-height: 1;
-}
-
-/* Scales the whole page, including text, images and spacing. */
-[data-text-size="small"] body {
-  zoom: 0.92;
-}
-
-[data-text-size="large"] body {
-  zoom: 1.08;
-}
-
-[data-text-size="xlarge"] body {
-  zoom: 1.16;
+.contact-fab:hover {
+  transform: translateY(-3px);
+  background: var(--black);
+  color: var(--offwhite);
 }
 
 /* ---------- Reduced motion ---------- */

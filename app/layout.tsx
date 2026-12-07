@@ -7,6 +7,7 @@ import PageTransition from "@/components/PageTransition";
 import Footer from "@/components/Footer";
 import CookieNotice from "@/components/CookieNotice";
 import PageBackdrop from "@/components/PageBackdrop";
+import ContactFab from "@/components/ContactFab";
 import ScrollTitles from "@/components/ScrollTitles";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { asset } from "@/lib/asset";
@@ -167,6 +168,7 @@ export default function RootLayout({
           <PageTransition>{children}</PageTransition>
           <Footer />
           <CookieNotice />
+          <ContactFab />
         </LanguageProvider>
       </body>
     </html>

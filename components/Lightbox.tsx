@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import type { GalleryImage } from "@/lib/projects";
 import { asset } from "@/lib/asset";
@@ -36,6 +37,11 @@ export default function Lightbox({
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const [liked, setLiked] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const prev = () => onNavigate((index - 1 + images.length) % images.length);
   const next = () => onNavigate((index + 1) % images.length);
@@ -61,7 +67,7 @@ export default function Lightbox({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, images.length, onClose]);
 
-  if (!image) return null;
+  if (!image || !mounted) return null;
 
   const toggleLike = () => {
     const current = readLikes();
@@ -100,7 +106,7 @@ export default function Lightbox({
     }
   };
 
-  return (
+  return createPortal(
     <AnimatePresence>
       <motion.div
         className="lightbox"
@@ -217,6 +223,7 @@ export default function Lightbox({
           </button>
         </div>
       </motion.div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import Monogram from "@/components/Monogram";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import TextSizeMenu from "@/components/TextSizeMenu";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { TranslationKey } from "@/lib/i18n";
 import { navLinks } from "@/lib/site";
@@ -51,11 +50,7 @@ export default function Nav() {
           </nav>
 
           <div className="nav-right">
-            <TextSizeMenu />
             <LanguageSwitcher />
-            <Link href="/contact" className="nav-contact">
-              {t("nav.contact")}
-            </Link>
             <button
               type="button"
               className={`burger ${open ? "is-open" : ""}`}
