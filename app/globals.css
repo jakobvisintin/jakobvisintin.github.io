@@ -794,13 +794,13 @@ ol {
 }
 
 .section-black {
-  background: rgba(10, 10, 11, 0.62);
+  background: rgba(10, 10, 11, 0.52);
   -webkit-backdrop-filter: blur(22px) saturate(125%);
   backdrop-filter: blur(22px) saturate(125%);
 }
 
 .section-charcoal {
-  background: rgba(18, 18, 20, 0.52);
+  background: rgba(18, 18, 20, 0.42);
   -webkit-backdrop-filter: blur(22px) saturate(125%);
   backdrop-filter: blur(22px) saturate(125%);
 }
@@ -1408,7 +1408,7 @@ html.is-screenshot-blocked .album-protected {
   z-index: 1;
   border-top: 1px solid var(--line);
   padding: 48px 0 40px;
-  background: rgba(10, 10, 11, 0.62);
+  background: rgba(10, 10, 11, 0.52);
   -webkit-backdrop-filter: blur(22px) saturate(125%);
   backdrop-filter: blur(22px) saturate(125%);
 }
