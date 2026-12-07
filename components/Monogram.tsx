@@ -3,8 +3,8 @@ const DEPTH = [6, 5, 4, 3, 2, 1];
 const textStyle = {
   fontFamily: "var(--font-display), Arial Black, sans-serif",
   fontWeight: 900,
-  fontSize: "50px",
-  letterSpacing: "-5px",
+  fontSize: "52px",
+  letterSpacing: "-9px",
 };
 
 export default function Monogram({ className }: { className?: string }) {
