@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import LegalLinks from "@/components/LegalLinks";
 import { useLanguage } from "@/components/LanguageProvider";
 import type { TranslationKey } from "@/lib/i18n";
 
@@ -29,6 +30,9 @@ export default function Footer() {
             ))}
           </ul>
         </nav>
+        <div style={{ marginTop: 22 }}>
+          <LegalLinks />
+        </div>
         <div className="footer-bottom">
           <span>
             © {year} Jakob Visintin. {t("footer.rights")}

@@ -33,7 +33,7 @@ export const albums: Album[] = [
     title: "Jadran",
     subtitle: "The Gym",
     folder: "Jadran",
-    cover: "/photos/Jadran/img0386.jpg",
+    cover: "/photos/Jadran/img0512.jpg",
     descriptionKey: "album.jadran.desc",
   },
   {

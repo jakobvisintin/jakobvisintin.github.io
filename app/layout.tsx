@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import Nav from "@/components/Nav";
 import PageTransition from "@/components/PageTransition";
 import Footer from "@/components/Footer";
+import CookieNotice from "@/components/CookieNotice";
 import ScrollTitles from "@/components/ScrollTitles";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { asset } from "@/lib/asset";
@@ -29,32 +30,56 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL("https://jakobvisintin.pntr.dev"),
   title: {
-    default: "Jakob Visintin — Basketball Photography",
+    default: "Jakob Visintin (JV) — Basketball Photographer",
     template: "%s — Jakob Visintin",
   },
   description:
-    "Cinematic basketball photography by Jakob Visintin. Action, atmosphere and intimate stories from the world of basketball.",
+    "Official portfolio of Jakob Visintin (JV), basketball photographer based in Italy and Slovenia. Action, arena atmosphere and human stories from the game.",
   keywords: [
+    "Jakob Visintin",
+    "Jakob Visintin photography",
+    "Jakob Visintin photographer",
+    "Jakob Visintin basketball",
+    "Visintin Jakob",
+    "JV photography",
+    "JV basketball photography",
+    "basketball photographer Italy",
+    "basketball photographer Slovenia",
     "basketball photography",
     "sports photography",
     "cinematic photography",
     "player stories",
   ],
-  authors: [{ name: "Jakob Visintin" }],
+  authors: [{ name: "Jakob Visintin", url: "https://jakobvisintin.pntr.dev" }],
   creator: "Jakob Visintin",
+  publisher: "Jakob Visintin",
+  category: "photography",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Jakob Visintin — Basketball Photography",
+    title: "Jakob Visintin (JV) — Basketball Photographer",
     description:
-      "Cinematic basketball photography — action, atmosphere and intimate stories.",
+      "Cinematic basketball photography by Jakob Visintin (JV) — action, atmosphere and intimate stories.",
     type: "website",
     siteName: "Jakob Visintin",
     locale: "en_US",
+    url: "/",
+    images: [
+      {
+        url: "/photos/Jadran/img0593.jpg",
+        width: 2000,
+        height: 1333,
+        alt: "Basketball photography by Jakob Visintin",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jakob Visintin — Basketball Photography",
+    title: "Jakob Visintin (JV) — Basketball Photographer",
     description:
-      "Cinematic basketball photography — action, atmosphere and intimate stories.",
+      "Cinematic basketball photography by Jakob Visintin (JV) — action, atmosphere and intimate stories.",
+    images: ["/photos/Jadran/img0593.jpg"],
   },
   robots: {
     index: true,
@@ -63,6 +88,52 @@ export const metadata: Metadata = {
   icons: {
     icon: [{ url: asset("/favicon.svg"), type: "image/svg+xml" }],
   },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://jakobvisintin.pntr.dev/#person",
+      name: "Jakob Visintin",
+      alternateName: [
+        "Jakob Visintin Photography",
+        "JV",
+        "JV Photography",
+        "Visintin Jakob",
+        "Jakob Visintin photographer",
+      ],
+      jobTitle: "Basketball Photographer",
+      description:
+        "Basketball photographer based in Italy and Slovenia, shooting action, arena atmosphere and human stories.",
+      url: "https://jakobvisintin.pntr.dev/",
+      image: "https://jakobvisintin.pntr.dev/photos/Jadran/img0593.jpg",
+      email: "jakob.visintin.dev@gmail.com",
+      sameAs: [
+        "https://www.instagram.com/visintin.jakob/",
+        "https://www.youtube.com/@JakobVisintin-jv",
+      ],
+      knowsAbout: [
+        "Basketball photography",
+        "Sports photography",
+        "Portrait photography",
+      ],
+      address: [
+        { "@type": "PostalAddress", addressCountry: "IT" },
+        { "@type": "PostalAddress", addressCountry: "SI" },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jakobvisintin.pntr.dev/#website",
+      url: "https://jakobvisintin.pntr.dev/",
+      name: "Jakob Visintin",
+      alternateName: "Jakob Visintin Basketball Photography",
+      inLanguage: ["en", "it", "sl"],
+      publisher: { "@id": "https://jakobvisintin.pntr.dev/#person" },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -84,11 +155,16 @@ export default function RootLayout({
       }
     >
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <LanguageProvider>
           <ScrollTitles />
           <Nav />
           <PageTransition>{children}</PageTransition>
           <Footer />
+          <CookieNotice />
         </LanguageProvider>
       </body>
     </html>
