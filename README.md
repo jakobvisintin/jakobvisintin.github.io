@@ -50,4 +50,4 @@ Deployed to GitHub Pages on every push to `main` via
 `.github/workflows/deploy.yml`. The repository is the GitHub user site
 (`jakobvisintin.github.io`), so the site is served from the domain root.
 
-Live: https://jakobvisintin.github.io/
+Live: https://jakobvisintin.pntr.dev/
