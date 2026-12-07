@@ -8,12 +8,15 @@ import { asset } from "@/lib/asset";
 interface BackdropSlideshowProps {
   /** Colour version (clear, no tint) for the hero. */
   color?: boolean;
+  /** Show one smaller, fully visible photo with a shadow instead of a full-bleed cover. */
+  framed?: boolean;
   interval?: number;
   className?: string;
 }
 
 export default function BackdropSlideshow({
   color = false,
+  framed = false,
   interval = 6000,
   className,
 }: BackdropSlideshowProps) {
@@ -33,7 +36,7 @@ export default function BackdropSlideshow({
 
   return (
     <div
-      className={`backdrop-slideshow ${color ? "is-color" : ""} ${className ?? ""}`}
+      className={`backdrop-slideshow ${color ? "is-color" : ""} ${framed ? "is-framed" : ""} ${className ?? ""}`}
       aria-hidden="true"
     >
       <AnimatePresence>

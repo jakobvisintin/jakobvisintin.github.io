@@ -22,7 +22,7 @@ export default function Hero() {
   return (
     <section className="hero" ref={ref} id="top">
       <motion.div className="hero-img" style={{ y: reduced ? 0 : imgY }}>
-        <BackdropSlideshow color />
+        <BackdropSlideshow color framed />
       </motion.div>
       <div className="hero-veil" />
 

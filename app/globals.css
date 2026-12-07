@@ -600,17 +600,16 @@ ol {
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
-  background: var(--charcoal);
+  background: transparent;
 }
 
 .hero-img {
   position: absolute;
-  inset: -8% 0;
-  width: 116%;
-  height: 116%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.hero-img img,
 .hero-img-el {
   width: 100%;
   height: 100%;
@@ -796,6 +795,33 @@ ol {
 
 .backdrop-slideshow:not(.is-color) .backdrop-slide {
   filter: grayscale(1) contrast(1.05) brightness(0.6);
+}
+
+/* Hero: one smaller, fully visible photo with a shadow, over the background */
+.backdrop-slideshow.is-framed {
+  inset: 7% 7% 20%;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+
+.backdrop-slideshow.is-framed .backdrop-slide {
+  grid-area: 1 / 1;
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: var(--black);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(236, 234, 227, 0.08);
+}
+
+@media (max-width: 640px) {
+  .backdrop-slideshow.is-framed {
+    inset: 10% 5% 24%;
+  }
 }
 
 .page-backdrop-tint {
@@ -1899,46 +1925,30 @@ html.is-screenshot-blocked .album-protected {
   }
 }
 
-/* ---------- Large text mode ---------- */
+/* ---------- Text size ---------- */
 
-.text-size-toggle {
+.text-size-btn {
   font-family: var(--font-display);
   font-size: 13px;
   letter-spacing: 0.04em;
 }
 
+.text-size-sample {
+  font-family: var(--font-display);
+  line-height: 1;
+}
+
+/* Scales the whole page, including text, images and spacing. */
+[data-text-size="small"] body {
+  zoom: 0.92;
+}
+
 [data-text-size="large"] body {
-  font-size: 20px;
+  zoom: 1.08;
 }
 
-[data-text-size="large"] p,
-[data-text-size="large"] li {
-  font-size: 18px !important;
-}
-
-[data-text-size="large"] .label {
-  font-size: 18px;
-}
-
-[data-text-size="large"] .photo figcaption {
-  font-size: 17px;
-}
-
-[data-text-size="large"] .nav-link {
-  font-size: 14px;
-}
-
-[data-text-size="large"] .menu-link .menu-link-inner {
-  font-size: clamp(40px, 10vw, 90px);
-}
-
-[data-text-size="large"] .btn {
-  font-size: 17px;
-  padding: 18px 26px;
-}
-
-[data-text-size="large"] .footer-link {
-  font-size: 20px;
+[data-text-size="xlarge"] body {
+  zoom: 1.16;
 }
 
 /* ---------- Reduced motion ---------- */
