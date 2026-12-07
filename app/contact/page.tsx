@@ -12,6 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default function Contact() {
+  const mailto = `mailto:${contact.email}?subject=${encodeURIComponent("Photography enquiry")}`;
+
   return (
     <section className="section section-black cta" id="contact" style={{ position: "relative" }}>
       <WordBackground />
@@ -43,7 +45,7 @@ export default function Contact() {
         />
 
         <div style={{ display: "flex", gap: 20, justifyContent: "center", flexWrap: "wrap", marginBottom: 80 }}>
-          <a className="btn fx-9" href={`mailto:${contact.email}`}>
+          <a className="btn fx-9" href={mailto}>
             <span className="btn-label">{contact.email}</span>
           </a>
           <Link href="/about" className="btn fx-9">
@@ -72,7 +74,16 @@ export default function Contact() {
             <p className="label" style={{ marginBottom: 14 }}>
               <Localized k="contact.email" as="span" />
             </p>
-            <a href={`mailto:${contact.email}`} style={{ fontSize: 14, color: "var(--offwhite)" }}>
+            <a
+              href={mailto}
+              style={{
+                fontSize: 14,
+                color: "var(--offwhite)",
+                textDecoration: "underline",
+                textUnderlineOffset: 3,
+                wordBreak: "break-word",
+              }}
+            >
               {contact.email}
             </a>
           </div>
