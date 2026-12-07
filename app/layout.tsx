@@ -61,7 +61,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Jakob Visintin (JV) — Basketball Photographer",
     description:
-      "Cinematic basketball photography by Jakob Visintin (JV) — action, atmosphere and intimate stories.",
+      "Cinematic basketball photography by Jakob Visintin (JV) · @visintin.jakob on Instagram · Italy / Slovenia.",
     type: "website",
     siteName: "Jakob Visintin",
     locale: "en_US",
@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Jakob Visintin (JV) — Basketball Photographer",
     description:
-      "Cinematic basketball photography by Jakob Visintin (JV) — action, atmosphere and intimate stories.",
+      "Cinematic basketball photography by Jakob Visintin (JV) · @visintin.jakob on Instagram.",
     images: ["/photos/Jadran/img0593.jpg"],
   },
   robots: {

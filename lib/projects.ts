@@ -33,7 +33,7 @@ export const albums: Album[] = [
     title: "Jadran",
     subtitle: "The Gym",
     folder: "Jadran",
-    cover: "/photos/Jadran/img0512.jpg",
+    cover: "/photos/Jadran/img2811.jpg",
     descriptionKey: "album.jadran.desc",
   },
   {
@@ -238,22 +238,22 @@ export const albumSlides: Record<string, GalleryImage[]> = {
  * Images are chosen so they do not repeat the home page and album previews.
  */
 export const backdropImages: GalleryImage[] = [
-  { src: "/photos/Jadran/img0721.jpg", alt: "" },
-  { src: "/photos/Dom/img0214.jpg", alt: "" },
-  { src: "/photos/Buducnost/s2030.jpg", alt: "" },
-  { src: "/photos/Jadran/img0734.jpg", alt: "" },
-  { src: "/photos/Dom/img0227.jpg", alt: "" },
-  { src: "/photos/Buducnost/s2032.jpg", alt: "" },
-  { src: "/photos/Jadran/img0778.jpg", alt: "" },
-  { src: "/photos/Dom/img0253.jpg", alt: "" },
-  { src: "/photos/Buducnost/s2053.jpg", alt: "" },
-  { src: "/photos/Jadran/img0850.jpg", alt: "" },
-  { src: "/photos/Dom/img0346.jpg", alt: "" },
-  { src: "/photos/Buducnost/s2097.jpg", alt: "" },
+  { src: "/photos/Jadran/img3274.jpg", alt: "" },
+  { src: "/photos/Jadran/img3284.jpg", alt: "" },
+  { src: "/photos/Jadran/img3300.jpg", alt: "" },
+  { src: "/photos/Jadran/img3305.jpg", alt: "" },
+  { src: "/photos/Jadran/img3329.jpg", alt: "" },
+  { src: "/photos/Jadran/img3334.jpg", alt: "" },
+  { src: "/photos/Jadran/img3383.jpg", alt: "" },
+  { src: "/photos/Jadran/img3409.jpg", alt: "" },
+  { src: "/photos/Jadran/img3427.jpg", alt: "" },
+  { src: "/photos/Jadran/img3439.jpg", alt: "" },
 ];
 
 export interface AlbumGroup {
   labelKey: TranslationKey;
+  venueKey: TranslationKey;
+  date: string;
   /** Numeric range taken from the file name, e.g. img2413.jpg -> 2413. */
   min: number;
   max: number;
@@ -265,7 +265,7 @@ export interface AlbumGroup {
  */
 export const albumGroups: Record<string, AlbumGroup[]> = {
   jadran: [
-    { labelKey: "album.yesterday", min: 2000, max: 3999 },
-    { labelKey: "album.firstGame", min: 0, max: 1999 },
+    { labelKey: "album.yesterday", venueKey: "album.yesterday.venue", date: "06.12.2026", min: 2000, max: 3999 },
+    { labelKey: "album.firstGame", venueKey: "album.firstGame.venue", date: "31.10.2026", min: 0, max: 1999 },
   ],
 };

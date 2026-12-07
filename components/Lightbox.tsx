@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { GalleryImage } from "@/lib/projects";
 import { asset } from "@/lib/asset";
+import { useLanguage } from "@/components/LanguageProvider";
 
 interface LightboxProps {
   images: GalleryImage[];
@@ -12,17 +13,36 @@ interface LightboxProps {
   onNavigate: (index: number) => void;
 }
 
+const LIKES_KEY = "tlf-likes";
+
+function readLikes(): string[] {
+  try {
+    const raw = window.localStorage.getItem(LIKES_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter((v) => typeof v === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
 export default function Lightbox({
   images,
   index,
   onClose,
   onNavigate,
 }: LightboxProps) {
+  const { t } = useLanguage();
   const image = images[index];
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const [liked, setLiked] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const prev = () => onNavigate((index - 1 + images.length) % images.length);
   const next = () => onNavigate((index + 1) % images.length);
+
+  useEffect(() => {
+    setLiked(image ? readLikes().includes(image.src) : false);
+  }, [image]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -40,6 +60,45 @@ export default function Lightbox({
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, images.length, onClose]);
+
+  if (!image) return null;
+
+  const toggleLike = () => {
+    const current = readLikes();
+    const nextLikes = current.includes(image.src)
+      ? current.filter((src) => src !== image.src)
+      : [...current, image.src];
+    try {
+      window.localStorage.setItem(LIKES_KEY, JSON.stringify(nextLikes));
+    } catch {
+      /* storage unavailable */
+    }
+    setLiked(nextLikes.includes(image.src));
+  };
+
+  const share = async () => {
+    const url = window.location.href.split("#")[0];
+    const data = {
+      title: "Jakob Visintin",
+      text: "Jakob Visintin (@visintin.jakob) · Basketball photography",
+      url,
+    };
+    if (typeof navigator !== "undefined" && navigator.share) {
+      try {
+        await navigator.share(data);
+        return;
+      } catch {
+        return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* clipboard unavailable */
+    }
+  };
 
   return (
     <AnimatePresence>
@@ -121,6 +180,41 @@ export default function Lightbox({
             <div className="cap-title">{image.caption ?? image.alt}</div>
           </div>
           <div className="cap-meta">{image.meta ?? "Basketball Photography"}</div>
+        </div>
+
+        <div className="lightbox-actions" onClick={(e) => e.stopPropagation()}>
+          <button
+            type="button"
+            className={`lightbox-action ${liked ? "is-liked" : ""}`}
+            onClick={toggleLike}
+            aria-pressed={liked}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill={liked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 20s-7-4.35-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.65 12 20 12 20Z" />
+            </svg>
+            {liked ? t("lightbox.liked") : t("lightbox.like")}
+          </button>
+
+          <a
+            className="lightbox-action"
+            href={asset(image.src)}
+            download={image.src.split("/").pop()}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16" />
+            </svg>
+            {t("lightbox.download")}
+          </a>
+
+          <button type="button" className="lightbox-action" onClick={share}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="2.5" />
+              <circle cx="6" cy="12" r="2.5" />
+              <circle cx="18" cy="19" r="2.5" />
+              <path d="m8.2 10.8 7.6-4.2M8.2 13.2l7.6 4.2" />
+            </svg>
+            {copied ? t("lightbox.copied") : t("lightbox.share")}
+          </button>
         </div>
       </motion.div>
     </AnimatePresence>

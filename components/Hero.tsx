@@ -3,9 +3,8 @@
 import { useRef } from "react";
 import type { CSSProperties } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import Image from "next/image";
 import { photographer } from "@/lib/site";
-import { asset } from "@/lib/asset";
+import BackdropSlideshow from "@/components/BackdropSlideshow";
 import { useLanguage } from "@/components/LanguageProvider";
 
 export default function Hero() {
@@ -23,21 +22,7 @@ export default function Hero() {
   return (
     <section className="hero" ref={ref} id="top">
       <motion.div className="hero-img" style={{ y: reduced ? 0 : imgY }}>
-        <motion.div
-          initial={false}
-          animate={reduced ? { scale: 1 } : { scale: 1 }}
-          transition={{ duration: 30, ease: [0.22, 1, 0.36, 1] }}
-          style={{ position: "absolute", inset: 0 }}
-        >
-          <Image
-            src={asset("/photos/Jadran/img0593.jpg")}
-            alt={`Cinematic basketball action photograph — ${photographer.fullName}`}
-            fill
-            priority
-            sizes="100vw"
-            className="hero-img-el"
-          />
-        </motion.div>
+        <BackdropSlideshow color />
       </motion.div>
       <div className="hero-veil" />
 

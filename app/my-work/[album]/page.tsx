@@ -7,6 +7,7 @@ import WordBackground from "@/components/WordBackground";
 import Photo from "@/components/Photo";
 import ScreenshotGuard from "@/components/ScreenshotGuard";
 import Localized from "@/components/Localized";
+import Gallery from "@/components/Gallery";
 import { albums, albumGroups, getAlbum, type GalleryImage } from "@/lib/projects";
 
 export const dynamicParams = false;
@@ -37,9 +38,27 @@ export async function generateMetadata({
   const { album } = await params;
   const info = getAlbum(album);
   if (!info) return { title: "Album not found" };
+  const base = "https://jakobvisintin.pntr.dev";
+  const ogImage = `${base}${info.cover}`;
   return {
     title: info.title,
     description: `Basketball photography album ${info.title} (${info.subtitle}) by Jakob Visintin.`,
+    alternates: { canonical: `/my-work/${info.slug}/` },
+    openGraph: {
+      title: `${info.title} (${info.subtitle}) — Jakob Visintin`,
+      description: `Basketball photography by Jakob Visintin · @visintin.jakob on Instagram · ${info.subtitle}.`,
+      url: `${base}/my-work/${info.slug}/`,
+      siteName: "Jakob Visintin",
+      type: "website",
+      locale: "en_US",
+      images: [{ url: ogImage, alt: `${info.title} album cover` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${info.title} (${info.subtitle}) — Jakob Visintin`,
+      description: "Basketball photography by Jakob Visintin · @visintin.jakob on Instagram.",
+      images: [ogImage],
+    },
   };
 }
 
@@ -126,19 +145,16 @@ export default async function MyWorkAlbum({
                   />
                   <span className="label">{group.images.length}</span>
                 </div>
-                <div className="gallery-grid is-masonry">
-                  {group.images.map((image) => (
-                    <Photo key={image.src} src={image.src} alt={image.alt} ratio="auto" />
-                  ))}
-                </div>
+                <p className="label" style={{ marginBottom: 24 }}>
+                  <span>
+                    <Localized k={group.venueKey} as="span" /> · {group.date}
+                  </span>
+                </p>
+                <Gallery images={group.images} variant="grid" natural masonry />
               </div>
             ))
           ) : (
-            <div className="gallery-grid is-masonry">
-              {rest.map((image) => (
-                <Photo key={image.src} src={image.src} alt={image.alt} ratio="auto" />
-              ))}
-            </div>
+            <Gallery images={rest} variant="grid" natural masonry />
           )}
         </div>
       </section>

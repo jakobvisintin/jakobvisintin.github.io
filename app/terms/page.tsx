@@ -22,10 +22,12 @@ export default function Terms() {
         non-commercial purposes.
       </p>
       <p>
-        You may not download, copy, screenshot, reproduce, edit, publish, sell or
-        redistribute the photographs without written permission. Sharing a link to
-        the site is always welcome. Album pages include a warning and technical
-        measures against copying.
+        You may download a photograph for personal, non-commercial reference
+        using the download control on this site. You may not otherwise copy,
+        screenshot, reproduce, edit, publish, sell or redistribute the
+        photographs without written permission. Sharing a link to the site is
+        always welcome. Album pages include a warning and technical measures
+        against copying.
       </p>
 
       <h2>No warranty</h2>
