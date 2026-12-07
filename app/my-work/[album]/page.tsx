@@ -7,7 +7,7 @@ import WordBackground from "@/components/WordBackground";
 import Photo from "@/components/Photo";
 import ScreenshotGuard from "@/components/ScreenshotGuard";
 import Localized from "@/components/Localized";
-import { albums, getAlbum, type GalleryImage } from "@/lib/projects";
+import { albums, albumGroups, getAlbum, type GalleryImage } from "@/lib/projects";
 
 export const dynamicParams = false;
 
@@ -57,6 +57,17 @@ export default async function MyWorkAlbum({
 
   const [main, ...rest] = images;
 
+  const groups = (albumGroups[album] ?? [])
+    .map((group) => ({
+      ...group,
+      images: rest.filter((image) => {
+        const match = image.src.match(/(\d+)\.[a-z]+$/i);
+        const n = match ? Number(match[1]) : 0;
+        return n >= group.min && n <= group.max;
+      }),
+    }))
+    .filter((group) => group.images.length > 0);
+
   const index = albums.findIndex((a) => a.slug === album);
   const prev = albums[(index - 1 + albums.length) % albums.length];
   const next = albums[(index + 1) % albums.length];
@@ -93,11 +104,42 @@ export default async function MyWorkAlbum({
               {images.length} <Localized k="album.photographs" as="span" />
             </span>
           </p>
-          <div className="gallery-grid is-masonry">
-            {rest.map((image) => (
-              <Photo key={image.src} src={image.src} alt={image.alt} ratio="auto" />
-            ))}
-          </div>
+          {groups.length > 0 ? (
+            groups.map((group) => (
+              <div key={group.labelKey} style={{ marginBottom: "clamp(56px, 9vh, 110px)" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "baseline",
+                    gap: 16,
+                    borderBottom: "1px solid var(--line)",
+                    paddingBottom: 12,
+                    marginBottom: 24,
+                  }}
+                >
+                  <Localized
+                    k={group.labelKey}
+                    as="h2"
+                    className="display"
+                    style={{ fontSize: "clamp(28px, 4vw, 56px)" }}
+                  />
+                  <span className="label">{group.images.length}</span>
+                </div>
+                <div className="gallery-grid is-masonry">
+                  {group.images.map((image) => (
+                    <Photo key={image.src} src={image.src} alt={image.alt} ratio="auto" />
+                  ))}
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="gallery-grid is-masonry">
+              {rest.map((image) => (
+                <Photo key={image.src} src={image.src} alt={image.alt} ratio="auto" />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

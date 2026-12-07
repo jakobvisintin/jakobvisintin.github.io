@@ -251,3 +251,21 @@ export const backdropImages: GalleryImage[] = [
   { src: "/photos/Dom/img0346.jpg", alt: "" },
   { src: "/photos/Buducnost/s2097.jpg", alt: "" },
 ];
+
+export interface AlbumGroup {
+  labelKey: TranslationKey;
+  /** Numeric range taken from the file name, e.g. img2413.jpg -> 2413. */
+  min: number;
+  max: number;
+}
+
+/**
+ * Optional sub-galleries inside one album.
+ * Jadran: the first game (img0xxx / img1xxx) and yesterday's set (img2xxx / img3xxx).
+ */
+export const albumGroups: Record<string, AlbumGroup[]> = {
+  jadran: [
+    { labelKey: "album.yesterday", min: 2000, max: 3999 },
+    { labelKey: "album.firstGame", min: 0, max: 1999 },
+  ],
+};
