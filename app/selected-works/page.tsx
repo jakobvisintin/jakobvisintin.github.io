@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import SectionHeading from "@/components/SectionHeading";
-import MyWorkAlbums from "@/components/MyWorkAlbums";
 import Localized from "@/components/Localized";
+import MyWorkAlbums from "@/components/MyWorkAlbums";
 
 export const metadata: Metadata = {
   title: "Selected Works",
@@ -15,11 +14,7 @@ export default function SelectedWorks() {
     <>
       <section className="section section-black" style={{ paddingTop: "calc(var(--nav-h) + 40px)" }}>
         <div className="container">
-          <SectionHeading
-            label="section.selectedWorks"
-            before="home.selectedWorks.before"
-            accent="home.selectedWorks.accent"
-          />
+          <Localized k="section.projects" as="h2" className="display section-title" />
 
           {/* ————— My Work — the albums ————— */}
           <div style={{ paddingTop: "clamp(48px, 8vh, 96px)", paddingBottom: "clamp(140px, 20vh, 260px)" }}>
