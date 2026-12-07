@@ -125,7 +125,7 @@ export default async function MyWorkAlbum({
           </p>
           {groups.length > 0 ? (
             groups.map((group) => (
-              <div key={group.labelKey} style={{ marginBottom: "clamp(56px, 9vh, 110px)" }}>
+              <div key={group.title} style={{ marginBottom: "clamp(56px, 9vh, 110px)" }}>
                 <div
                   style={{
                     display: "flex",
@@ -137,12 +137,12 @@ export default async function MyWorkAlbum({
                     marginBottom: 24,
                   }}
                 >
-                  <Localized
-                    k={group.labelKey}
-                    as="h2"
+                  <h2
                     className="display"
                     style={{ fontSize: "clamp(28px, 4vw, 56px)" }}
-                  />
+                  >
+                    {group.title}
+                  </h2>
                   <span className="label">{group.images.length}</span>
                 </div>
                 <p className="label" style={{ marginBottom: 24 }}>

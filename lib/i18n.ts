@@ -355,7 +355,7 @@ const sl = {
   "album.photographs": "fotografij",
   "album.yesterday": "Včeraj",
   "album.firstGame": "Prva tekma",
-  "album.yesterday.venue": "Čarboli, Trst",
+  "album.yesterday.venue": "Čarbola, Trst",
   "album.firstGame.venue": "Palabigot, Gorica",
   "textSize.small": "Majhno",
   "textSize.medium": "Srednje",

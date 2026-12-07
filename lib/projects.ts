@@ -251,7 +251,8 @@ export const backdropImages: GalleryImage[] = [
 ];
 
 export interface AlbumGroup {
-  labelKey: TranslationKey;
+  /** Shown as-is in every language (team names, proper nouns). */
+  title: string;
   venueKey: TranslationKey;
   date: string;
   /** Numeric range taken from the file name, e.g. img2413.jpg -> 2413. */
@@ -265,7 +266,7 @@ export interface AlbumGroup {
  */
 export const albumGroups: Record<string, AlbumGroup[]> = {
   jadran: [
-    { labelKey: "album.yesterday", venueKey: "album.yesterday.venue", date: "06.12.2026", min: 2000, max: 3999 },
-    { labelKey: "album.firstGame", venueKey: "album.firstGame.venue", date: "31.10.2026", min: 0, max: 1999 },
+    { title: "Jadran - Pordenone", venueKey: "album.yesterday.venue", date: "06.12.2026", min: 2000, max: 3999 },
+    { title: "Dinamo - Jadran", venueKey: "album.firstGame.venue", date: "31.10.2026", min: 0, max: 1999 },
   ],
 };
