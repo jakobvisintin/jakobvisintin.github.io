@@ -30,7 +30,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jakobvisintin.pntr.dev"),
+  metadataBase: new URL("https://jakobvisintin.chickenkiller.com"),
   title: {
     default: "Jakob Visintin (JV) — Basketball Photographer",
     template: "%s — Jakob Visintin",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     "cinematic photography",
     "player stories",
   ],
-  authors: [{ name: "Jakob Visintin", url: "https://jakobvisintin.pntr.dev" }],
+  authors: [{ name: "Jakob Visintin", url: "https://jakobvisintin.chickenkiller.com" }],
   creator: "Jakob Visintin",
   publisher: "Jakob Visintin",
   category: "photography",
@@ -97,7 +97,7 @@ const structuredData = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://jakobvisintin.pntr.dev/#person",
+      "@id": "https://jakobvisintin.chickenkiller.com/#person",
       name: "Jakob Visintin",
       alternateName: [
         "Jakob Visintin Photography",
@@ -109,8 +109,8 @@ const structuredData = {
       jobTitle: "Basketball Photographer",
       description:
         "Basketball photographer based in Italy and Slovenia, shooting action, arena atmosphere and human stories.",
-      url: "https://jakobvisintin.pntr.dev/",
-      image: "https://jakobvisintin.pntr.dev/photos/Jadran/img0593.jpg",
+      url: "https://jakobvisintin.chickenkiller.com/",
+      image: "https://jakobvisintin.chickenkiller.com/photos/Jadran/img0593.jpg",
       email: "jakob.visintin.dev@gmail.com",
       sameAs: [
         "https://www.instagram.com/visintin.jakob/",
@@ -128,12 +128,12 @@ const structuredData = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://jakobvisintin.pntr.dev/#website",
-      url: "https://jakobvisintin.pntr.dev/",
+      "@id": "https://jakobvisintin.chickenkiller.com/#website",
+      url: "https://jakobvisintin.chickenkiller.com/",
       name: "Jakob Visintin",
       alternateName: "Jakob Visintin Basketball Photography",
       inLanguage: ["en", "it", "sl"],
-      publisher: { "@id": "https://jakobvisintin.pntr.dev/#person" },
+      publisher: { "@id": "https://jakobvisintin.chickenkiller.com/#person" },
     },
   ],
 };
