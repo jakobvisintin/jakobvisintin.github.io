@@ -38,7 +38,7 @@ export async function generateMetadata({
   const { album } = await params;
   const info = getAlbum(album);
   if (!info) return { title: "Album not found" };
-  const base = "https://jakobvisintin.chickenkiller.com";
+  const base = "https://jakobvisintin.pntr.dev";
   const ogImage = `${base}${info.cover}`;
   return {
     title: info.title,
