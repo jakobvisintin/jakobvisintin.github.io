@@ -232,3 +232,22 @@ export const albumSlides: Record<string, GalleryImage[]> = {
     { src: "/photos/Buducnost/s2028.jpg", alt: "Basketball photography — Buducnost" },
   ],
 };
+
+/**
+ * Fixed slideshow behind every page. The sections scroll over it as tinted glass.
+ * Images are chosen so they do not repeat the home page and album previews.
+ */
+export const backdropImages: GalleryImage[] = [
+  { src: "/photos/Jadran/img0721.jpg", alt: "" },
+  { src: "/photos/Dom/img0214.jpg", alt: "" },
+  { src: "/photos/Buducnost/s2030.jpg", alt: "" },
+  { src: "/photos/Jadran/img0734.jpg", alt: "" },
+  { src: "/photos/Dom/img0227.jpg", alt: "" },
+  { src: "/photos/Buducnost/s2032.jpg", alt: "" },
+  { src: "/photos/Jadran/img0778.jpg", alt: "" },
+  { src: "/photos/Dom/img0253.jpg", alt: "" },
+  { src: "/photos/Buducnost/s2053.jpg", alt: "" },
+  { src: "/photos/Jadran/img0850.jpg", alt: "" },
+  { src: "/photos/Dom/img0346.jpg", alt: "" },
+  { src: "/photos/Buducnost/s2097.jpg", alt: "" },
+];

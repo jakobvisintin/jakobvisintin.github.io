@@ -6,6 +6,7 @@ import Nav from "@/components/Nav";
 import PageTransition from "@/components/PageTransition";
 import Footer from "@/components/Footer";
 import CookieNotice from "@/components/CookieNotice";
+import PageBackdrop from "@/components/PageBackdrop";
 import ScrollTitles from "@/components/ScrollTitles";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { asset } from "@/lib/asset";
@@ -155,6 +156,7 @@ export default function RootLayout({
       }
     >
       <body>
+        <PageBackdrop />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

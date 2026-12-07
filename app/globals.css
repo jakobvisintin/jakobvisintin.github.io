@@ -760,6 +760,32 @@ ol {
   }
 }
 
+/* ---------- Fixed photographic backdrop ---------- */
+
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--black);
+  pointer-events: none;
+}
+
+.page-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05) brightness(0.6);
+}
+
+.page-backdrop-tint {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 11, 0.28);
+}
+
 /* ---------- Sections ---------- */
 
 .section {
@@ -768,11 +794,15 @@ ol {
 }
 
 .section-black {
-  background: var(--black);
+  background: rgba(10, 10, 11, 0.62);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  backdrop-filter: blur(22px) saturate(125%);
 }
 
 .section-charcoal {
-  background: var(--charcoal);
+  background: rgba(18, 18, 20, 0.52);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  backdrop-filter: blur(22px) saturate(125%);
 }
 
 .section-head {
@@ -923,7 +953,7 @@ ol {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #141418;
+  background: transparent;
   pointer-events: none;
 }
 
@@ -932,7 +962,7 @@ ol {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--black);
+  background: rgba(236, 234, 227, 0.22);
   transform: translate(-50%, -50%);
   transition: left 1.1s var(--ease-out), top 1.1s var(--ease-out);
 }
@@ -1374,8 +1404,13 @@ html.is-screenshot-blocked .album-protected {
 /* ---------- Footer ---------- */
 
 .footer {
+  position: relative;
+  z-index: 1;
   border-top: 1px solid var(--line);
   padding: 48px 0 40px;
+  background: rgba(10, 10, 11, 0.62);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  backdrop-filter: blur(22px) saturate(125%);
 }
 
 .footer-bottom {
@@ -1584,6 +1619,7 @@ html.is-screenshot-blocked .album-protected {
 
 .page {
   position: relative;
+  z-index: 1;
   min-height: 100svh;
 }
 
@@ -1798,6 +1834,13 @@ html.is-screenshot-blocked .album-protected {
 
   .lightbox-img {
     max-height: 46vh;
+  }
+
+  .section-black,
+  .section-charcoal,
+  .footer {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
 }
 
