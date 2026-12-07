@@ -47,8 +47,7 @@ identity lives in `lib/site.ts`.
 ## Deployment
 
 Deployed to GitHub Pages on every push to `main` via
-`.github/workflows/deploy.yml`. The workflow sets
-`NEXT_PUBLIC_BASE_PATH=/photography-portfolio`, which is applied both by
-`next.config.ts` (basePath) and by `lib/asset.ts` for public image paths.
+`.github/workflows/deploy.yml`. The repository is the GitHub user site
+(`jakobvisintin.github.io`), so the site is served from the domain root.
 
-Live: https://jakobvisintin.github.io/photography-portfolio/
+Live: https://jakobvisintin.github.io/

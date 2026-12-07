@@ -2,7 +2,7 @@ export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://jakobvisintin.github.io/photography-portfolio";
+  const base = "https://jakobvisintin.github.io";
   const routes = [
     { path: "/", priority: 1, changeFrequency: "monthly" as const },
     { path: "/the-game", priority: 0.9, changeFrequency: "monthly" as const },
