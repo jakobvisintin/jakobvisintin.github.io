@@ -4,6 +4,7 @@ import { contact, socials } from "@/lib/site";
 import Localized from "@/components/Localized";
 import WordBackground from "@/components/WordBackground";
 import InstagramCard from "@/components/InstagramCard";
+import EmailLink from "@/components/EmailLink";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,8 +13,6 @@ export const metadata: Metadata = {
 };
 
 export default function Contact() {
-  const mailto = `mailto:${contact.email}?subject=${encodeURIComponent("Photography enquiry")}`;
-
   return (
     <section className="section section-black cta" id="contact" style={{ position: "relative" }}>
       <WordBackground />
@@ -45,9 +44,9 @@ export default function Contact() {
         />
 
         <div style={{ display: "flex", gap: 20, justifyContent: "center", flexWrap: "wrap", marginBottom: 80 }}>
-          <a className="btn fx-9" href={mailto}>
+          <EmailLink className="btn fx-9" email={contact.email} subject="Photography enquiry">
             <span className="btn-label">{contact.email}</span>
-          </a>
+          </EmailLink>
           <Link href="/about" className="btn fx-9">
             <Localized k="contact.moreAbout" as="span" className="btn-label" />
           </Link>
@@ -74,8 +73,9 @@ export default function Contact() {
             <p className="label" style={{ marginBottom: 14 }}>
               <Localized k="contact.email" as="span" />
             </p>
-            <a
-              href={mailto}
+            <EmailLink
+              email={contact.email}
+              subject="Photography enquiry"
               style={{
                 fontSize: 14,
                 color: "var(--offwhite)",
@@ -85,7 +85,7 @@ export default function Contact() {
               }}
             >
               {contact.email}
-            </a>
+            </EmailLink>
           </div>
           <div>
             <p className="label" style={{ marginBottom: 14 }}>

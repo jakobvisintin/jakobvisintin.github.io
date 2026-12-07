@@ -1946,6 +1946,23 @@ html.is-screenshot-blocked .album-protected {
   color: var(--offwhite);
 }
 
+.email-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 92px;
+  transform: translateX(-50%);
+  z-index: 9700;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--offwhite);
+  color: var(--black);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
