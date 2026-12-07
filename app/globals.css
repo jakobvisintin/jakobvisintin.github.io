@@ -1525,6 +1525,8 @@ html.is-screenshot-blocked .album-protected {
   align-items: center;
   gap: 12px;
   margin-bottom: 14px;
+  color: inherit;
+  text-decoration: none;
 }
 
 .ig-avatar {
@@ -1575,11 +1577,22 @@ html.is-screenshot-blocked .album-protected {
 }
 
 .ig-cta {
+  display: inline-block;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 14px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 2px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ig-embed {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 0;
+  background: var(--black);
 }
 
 .social-link {

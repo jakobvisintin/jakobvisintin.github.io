@@ -39,6 +39,17 @@ export const socials = [
   { label: "YouTube", href: "https://www.youtube.com/@JakobVisintin-jv" },
 ];
 
+export const instagram = {
+  handle: "visintin.jakob",
+  profileUrl: "https://www.instagram.com/visintin.jakob/",
+  /**
+   * Live Instagram feed embed.
+   * Create a free widget (e.g. snapwidget.com), then paste its iframe URL here.
+   * Leave empty to show the profile preview card instead.
+   */
+  embedUrl: "",
+};
+
 export const contact = {
   email: "jakob.visintin.dev@gmail.com",
   // PLACEHOLDER — replace with the photographer's real details.

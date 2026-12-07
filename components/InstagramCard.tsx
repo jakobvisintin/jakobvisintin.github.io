@@ -1,6 +1,7 @@
 import Monogram from "@/components/Monogram";
 import Localized from "@/components/Localized";
 import { asset } from "@/lib/asset";
+import { instagram } from "@/lib/site";
 
 const previews = [
   { src: "/photos/Jadran/img0386.jpg", alt: "Basketball action" },
@@ -10,33 +11,49 @@ const previews = [
 
 export default function InstagramCard() {
   return (
-    <a
-      className="ig-card"
-      href="https://www.instagram.com/visintin.jakob/"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Instagram profile of Jakob Visintin"
-    >
-      <div className="ig-head">
+    <div className="ig-card">
+      <a
+        className="ig-head"
+        href={instagram.profileUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <span className="ig-avatar">
           <Monogram />
         </span>
         <span>
-          <span className="ig-handle">visintin.jakob</span>
+          <span className="ig-handle">{instagram.handle}</span>
           <span className="ig-name">
             <Localized k="instagram.bio" as="span" />
           </span>
         </span>
-      </div>
-      <div className="ig-grid">
-        {previews.map((preview) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={preview.src} src={asset(preview.src)} alt={preview.alt} loading="lazy" />
-        ))}
-      </div>
-      <span className="ig-cta">
+      </a>
+
+      {instagram.embedUrl ? (
+        <iframe
+          className="ig-embed"
+          src={instagram.embedUrl}
+          title="Instagram feed"
+          loading="lazy"
+          allow="encrypted-media"
+        />
+      ) : (
+        <div className="ig-grid">
+          {previews.map((preview) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={preview.src} src={asset(preview.src)} alt={preview.alt} loading="lazy" />
+          ))}
+        </div>
+      )}
+
+      <a
+        className="ig-cta"
+        href={instagram.profileUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <Localized k="instagram.follow" as="span" />
-      </span>
-    </a>
+      </a>
+    </div>
   );
 }

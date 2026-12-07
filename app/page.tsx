@@ -4,7 +4,6 @@ import Link from "next/link";
 import Hero from "@/components/Hero";
 import Photo from "@/components/Photo";
 import AlbumShowcase from "@/components/AlbumShowcase";
-import SectionHeading from "@/components/SectionHeading";
 import { albums } from "@/lib/projects";
 import { photographer } from "@/lib/site";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -71,12 +70,6 @@ export default function Home() {
       {/* ————— Selected Works ————— */}
       <section className="section section-black" id="works">
         <div className="container">
-          <SectionHeading
-            label="section.selectedWorks"
-            before="home.selectedWorks.before"
-            accent="home.selectedWorks.accent"
-          />
-
           <div
             style={{
               display: "grid",
