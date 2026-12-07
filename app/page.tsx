@@ -4,7 +4,6 @@ import Link from "next/link";
 import Hero from "@/components/Hero";
 import Photo from "@/components/Photo";
 import AlbumShowcase from "@/components/AlbumShowcase";
-import { albums } from "@/lib/projects";
 import { photographer } from "@/lib/site";
 import { useLanguage } from "@/components/LanguageProvider";
 
@@ -66,46 +65,6 @@ export default function Home() {
 
       {/* ————— Albums showcase ————— */}
       <AlbumShowcase />
-
-      {/* ————— Selected Works ————— */}
-      <section className="section section-black" id="works">
-        <div className="container">
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-              gap: "clamp(24px, 4vw, 64px)",
-            }}
-          >
-            {albums.map((album) => (
-              <Link
-                key={album.slug}
-                href={`/my-work/${album.slug}`}
-                className="album-preview"
-                style={{ display: "block", color: "inherit", textDecoration: "none" }}
-              >
-                <Photo
-                  src={album.cover}
-                  alt={`Basketball photography — ${album.title} album`}
-                  ratio="2/3"
-                />
-                <h3
-                  className="display"
-                  style={{ fontSize: "clamp(32px, 4vw, 64px)", marginTop: 16 }}
-                >
-                  {album.title}
-                </h3>
-              </Link>
-            ))}
-          </div>
-
-          <div style={{ textAlign: "center", marginTop: "clamp(60px, 8vh, 100px)" }}>
-            <Link href="/selected-works" className="btn fx-9">
-              <span className="btn-label">{t("works.theWorks")}</span>
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* ————— Contact invitation ————— */}
       <section className="section section-black cta" id="contact">
