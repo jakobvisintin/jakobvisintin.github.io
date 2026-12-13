@@ -32,7 +32,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL("https://jakobvisintin.pntr.dev"),
   title: {
-    default: "Jakob Visintin (JV) — Basketball Photographer",
+    default: "Jakob Visintin",
     template: "%s — Jakob Visintin",
   },
   description:

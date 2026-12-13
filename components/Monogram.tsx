@@ -1,12 +1,3 @@
-const DEPTH = [6, 5, 4, 3, 2, 1];
-
-const textStyle = {
-  fontFamily: "var(--font-display), Arial Black, sans-serif",
-  fontWeight: 900,
-  fontSize: "52px",
-  letterSpacing: "-9px",
-};
-
 export default function Monogram({ className }: { className?: string }) {
   return (
     <svg
@@ -15,33 +6,13 @@ export default function Monogram({ className }: { className?: string }) {
       aria-hidden="true"
       focusable="false"
     >
-      <g transform="rotate(-5 50 50)">
-        {DEPTH.map((d, i) => (
-          <text
-            key={d}
-            x={50 + d * 0.75}
-            y={54 + d * 0.75}
-            textAnchor="middle"
-            dominantBaseline="central"
-            fill="currentColor"
-            opacity={0.1 + i * 0.055}
-            style={textStyle}
-          >
-            JV
-          </text>
-        ))}
-        <text
-          x="50"
-          y="54"
-          textAnchor="middle"
-          dominantBaseline="central"
-          fill="currentColor"
-          style={textStyle}
-        >
-          JV
-        </text>
+      <g fill="currentColor">
+        {/* J */}
+        <rect x="24" y="16" width="14" height="52" />
+        <rect x="10" y="54" width="28" height="14" />
+        {/* V */}
+        <polygon points="44,16 56,16 66,62 76,16 88,16 70,84 62,84" />
       </g>
-      <line x1="22" y1="82" x2="78" y2="82" stroke="currentColor" strokeWidth="2" opacity="0.45" />
     </svg>
   );
 }
