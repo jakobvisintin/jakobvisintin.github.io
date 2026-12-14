@@ -1,3 +1,13 @@
+const frame =
+  "M22 6 H78 A16 16 0 0 1 94 22 V70 L70 94 H22 A16 16 0 0 1 6 78 V22 A16 16 0 0 1 22 6 Z";
+
+const textStyle = {
+  fontFamily: "var(--font-display), Arial Black, sans-serif",
+  fontWeight: 900,
+  fontSize: "42px",
+  letterSpacing: "-5px",
+};
+
 export default function Monogram({ className }: { className?: string }) {
   return (
     <svg
@@ -6,13 +16,17 @@ export default function Monogram({ className }: { className?: string }) {
       aria-hidden="true"
       focusable="false"
     >
-      <g fill="currentColor">
-        {/* J */}
-        <rect x="24" y="16" width="14" height="52" />
-        <rect x="10" y="54" width="28" height="14" />
-        {/* V */}
-        <polygon points="44,16 56,16 66,62 76,16 88,16 70,84 62,84" />
-      </g>
+      <path d={frame} fill="none" stroke="currentColor" strokeWidth="4" />
+      <text
+        x="50"
+        y="50"
+        textAnchor="middle"
+        dominantBaseline="central"
+        fill="currentColor"
+        style={textStyle}
+      >
+        JV
+      </text>
     </svg>
   );
 }
