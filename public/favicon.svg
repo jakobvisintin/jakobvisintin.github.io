@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <rect width="100" height="100" fill="#0a0a0b"/>
-  <path d="M22 6 H78 A16 16 0 0 1 94 22 V70 L70 94 H22 A16 16 0 0 1 6 78 V22 A16 16 0 0 1 22 6 Z" fill="none" stroke="#ffffff" stroke-width="4"/>
-  <text x="50" y="50" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-family="Arial Black, Helvetica, sans-serif" font-weight="900" font-size="42" letter-spacing="-5">JV</text>
+  <rect x="7" y="7" width="86" height="86" rx="18" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <g fill="#ffffff" font-family="Arial Black, Helvetica, sans-serif" font-weight="900" font-size="42" text-anchor="middle" dominant-baseline="central">
+    <text x="42" y="49">J</text>
+    <text x="58" y="49">V</text>
+  </g>
+  <line x1="38" y1="76" x2="62" y2="76" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
 </svg>
