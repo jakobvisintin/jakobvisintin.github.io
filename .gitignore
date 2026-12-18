@@ -6,4 +6,4 @@ out/
 .env*.local
 
 # Original photo archive (kept on disk, never deployed)
-photos/
+/photos/
