@@ -6,24 +6,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { GalleryImage } from "@/lib/projects";
 import { asset } from "@/lib/asset";
 import { useLanguage } from "@/components/LanguageProvider";
+import { readLikes, subscribeLikes, toggleLike } from "@/lib/likes";
 
 interface LightboxProps {
   images: GalleryImage[];
   index: number;
   onClose: () => void;
   onNavigate: (index: number) => void;
-}
-
-const LIKES_KEY = "tlf-likes";
-
-function readLikes(): string[] {
-  try {
-    const raw = window.localStorage.getItem(LIKES_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    return Array.isArray(parsed) ? parsed.filter((v) => typeof v === "string") : [];
-  } catch {
-    return [];
-  }
 }
 
 export default function Lightbox({
@@ -38,16 +27,19 @@ export default function Lightbox({
   const [liked, setLiked] = useState(false);
   const [copied, setCopied] = useState(false);
   const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const [playing, setPlaying] = useState(false);
 
   const prev = () => onNavigate((index - 1 + images.length) % images.length);
   const next = () => onNavigate((index + 1) % images.length);
 
   useEffect(() => {
-    setLiked(image ? readLikes().includes(image.src) : false);
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!image) return;
+    setLiked(readLikes().includes(image.src));
+    return subscribeLikes((likes) => setLiked(likes.includes(image.src)));
   }, [image]);
 
   useEffect(() => {
@@ -67,19 +59,18 @@ export default function Lightbox({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, images.length, onClose]);
 
+  useEffect(() => {
+    if (!playing || images.length < 2) return;
+    const timer = window.setInterval(() => {
+      onNavigate((index + 1) % images.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [playing, index, images.length, onNavigate]);
+
   if (!image || !mounted) return null;
 
-  const toggleLike = () => {
-    const current = readLikes();
-    const nextLikes = current.includes(image.src)
-      ? current.filter((src) => src !== image.src)
-      : [...current, image.src];
-    try {
-      window.localStorage.setItem(LIKES_KEY, JSON.stringify(nextLikes));
-    } catch {
-      /* storage unavailable */
-    }
-    setLiked(nextLikes.includes(image.src));
+  const handleLike = () => {
+    setLiked(toggleLike(image.src));
   };
 
   const share = async () => {
@@ -181,6 +172,21 @@ export default function Lightbox({
           />
         </motion.div>
 
+        <div className="lightbox-thumbs" onClick={(e) => e.stopPropagation()}>
+          {images.map((thumb, i) => (
+            <button
+              key={`${thumb.src}-${i}`}
+              type="button"
+              className={`lightbox-thumb ${i === index ? "is-active" : ""}`}
+              onClick={() => onNavigate(i)}
+              aria-label={`Image ${i + 1}`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset(thumb.src)} alt="" loading="lazy" />
+            </button>
+          ))}
+        </div>
+
         <div className="lightbox-caption" onClick={(e) => e.stopPropagation()}>
           <div>
             <div className="cap-title">{image.caption ?? image.alt}</div>
@@ -191,8 +197,27 @@ export default function Lightbox({
         <div className="lightbox-actions" onClick={(e) => e.stopPropagation()}>
           <button
             type="button"
+            className="lightbox-action"
+            onClick={() => setPlaying((p) => !p)}
+            aria-pressed={playing}
+          >
+            {playing ? (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" />
+                <rect x="14" y="5" width="4" height="14" />
+              </svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            )}
+            {playing ? t("lightbox.pause") : t("lightbox.play")}
+          </button>
+
+          <button
+            type="button"
             className={`lightbox-action ${liked ? "is-liked" : ""}`}
-            onClick={toggleLike}
+            onClick={handleLike}
             aria-pressed={liked}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill={liked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
