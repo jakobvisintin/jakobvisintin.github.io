@@ -26,6 +26,7 @@ export interface Album {
   cover: string;
   hero: string;
   heroRatio?: ImageRatio;
+  count: number;
   descriptionKey: TranslationKey;
 }
 
@@ -38,6 +39,7 @@ export const albums: Album[] = [
     cover: "/photos/Jadran/img2811.jpg",
     hero: "/photos/Jadran/img2413.jpg",
     heroRatio: "16/9",
+    count: 75,
     descriptionKey: "album.jadran.desc",
   },
   {
@@ -48,6 +50,7 @@ export const albums: Album[] = [
     cover: "/photos/Dom/img0260.jpg",
     hero: "/photos/Dom/img0260.jpg",
     heroRatio: "4/5",
+    count: 24,
     descriptionKey: "album.dom.desc",
   },
   {
@@ -58,6 +61,7 @@ export const albums: Album[] = [
     cover: "/photos/Buducnost/s2151.jpg",
     hero: "/photos/Buducnost/s2151.jpg",
     heroRatio: "4/5",
+    count: 44,
     descriptionKey: "album.buducnost.desc",
   },
 ];

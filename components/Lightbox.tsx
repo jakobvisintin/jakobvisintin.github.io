@@ -24,6 +24,8 @@ export default function Lightbox({
   const { t } = useLanguage();
   const image = images[index];
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  const touchX = useRef<number | null>(null);
+  const swiped = useRef(false);
   const [liked, setLiked] = useState(false);
   const [copied, setCopied] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -105,7 +107,31 @@ export default function Lightbox({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.35 }}
-        onClick={onClose}
+        onClick={() => {
+          if (swiped.current) {
+            swiped.current = false;
+            return;
+          }
+          onClose();
+        }}
+        onTouchStart={(e) => {
+          touchX.current = e.touches[0]?.clientX ?? null;
+          swiped.current = false;
+        }}
+        onTouchMove={(e) => {
+          if (touchX.current === null) return;
+          const dx = (e.touches[0]?.clientX ?? touchX.current) - touchX.current;
+          if (Math.abs(dx) > 10) swiped.current = true;
+        }}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = (e.changedTouches[0]?.clientX ?? touchX.current) - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) > 50) {
+            if (dx > 0) prev();
+            else next();
+          }
+        }}
         role="dialog"
         aria-modal="true"
         aria-label={image.alt}

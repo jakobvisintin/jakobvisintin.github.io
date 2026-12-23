@@ -26,7 +26,7 @@ export default function Home() {
           <div className="home-mast-top">
             <span className="label">Basketball photography</span>
             <span className="label">Italy / Slovenia</span>
-            <span className="label">Est. 2024</span>
+            <span className="label">Jakob Visintin</span>
           </div>
 
           <h1 className="display home-mast-title">
@@ -34,6 +34,11 @@ export default function Home() {
             <br />
             Visintin
           </h1>
+
+          <div className="home-mast-sub">
+            <p className="home-mast-role">{t("home.role")}</p>
+            <p>{t("home.support")}</p>
+          </div>
         </div>
       </section>
 
@@ -58,10 +63,21 @@ export default function Home() {
               <div className="home-album-info">
                 <span className="label">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="display">{album.title}</h3>
+                <span className="label">
+                  {album.count} {t("album.photographs")}
+                </span>
                 <span className="label">View gallery →</span>
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* Photographer intro */}
+      <section className="section section-black home-intro">
+        <div className="container home-intro-grid">
+          <span className="label">About</span>
+          <p className="display home-intro-text">{t("home.intro")}</p>
         </div>
       </section>
 
@@ -81,9 +97,7 @@ export default function Home() {
           <p className="label" style={{ marginBottom: 16 }}>
             <span>Contact</span>
           </p>
-          <a className="display home-contact-title" href={`mailto:${contact.email}`}>
-            {contact.email}
-          </a>
+          <p className="display home-contact-title">{t("home.project")}</p>
           <div className="home-contact-links">
             <a
               className="btn fx-9"
@@ -105,6 +119,9 @@ export default function Home() {
               <span className="btn-label">Mail</span>
             </a>
           </div>
+          <a className="home-contact-email" href={`mailto:${contact.email}`}>
+            {contact.email}
+          </a>
         </div>
       </section>
     </>

@@ -5,7 +5,6 @@ import { readdirSync } from "node:fs";
 import path from "node:path";
 import WordBackground from "@/components/WordBackground";
 import Photo from "@/components/Photo";
-import ScreenshotGuard from "@/components/ScreenshotGuard";
 import Localized from "@/components/Localized";
 import Gallery from "@/components/Gallery";
 import { albums, albumGroups, getAlbum, type GalleryImage } from "@/lib/projects";
@@ -95,8 +94,6 @@ export default async function MyWorkAlbum({
 
   return (
     <>
-      <ScreenshotGuard />
-
       {/* Main photo with the title on top */}
       <section
         className="section section-black album-protected"
@@ -182,6 +179,11 @@ export default async function MyWorkAlbum({
               <span className="btn-label">{next.title} →</span>
             </Link>
           </div>
+          <p className="label" style={{ marginTop: 48, justifyContent: "center" }}>
+            <span>
+              © Jakob Visintin. <Localized k="footer.rights" as="span" />
+            </span>
+          </p>
         </div>
       </section>
     </>
