@@ -74,7 +74,9 @@ export default async function MyWorkAlbum({
   const images = folderImages(info.folder);
   if (!images.length) notFound();
 
-  const [main, ...rest] = images;
+  const hero = images.find((image) => image.src === info.hero);
+  const main = hero ?? images[0];
+  const rest = images.filter((image) => image.src !== main.src);
 
   const groups = (albumGroups[album] ?? [])
     .map((group) => ({
@@ -108,7 +110,7 @@ export default async function MyWorkAlbum({
           >
             {info.title}
           </h1>
-          <Photo src={main.src} alt={main.alt} ratio="16/9" priority />
+          <Photo src={main.src} alt={main.alt} ratio={info.heroRatio ?? "16/9"} priority />
         </div>
       </section>
 

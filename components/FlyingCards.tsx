@@ -6,9 +6,9 @@ import { asset } from "@/lib/asset";
 
 const rows = [
   [
-    "/photos/Jadran/img0386.jpg",
+    "/photos/Jadran/img2811.jpg",
     "/photos/Dom/img0260.jpg",
-    "/photos/Buducnost/s1928.jpg",
+    "/photos/Buducnost/s2151.jpg",
     "/photos/Jadran/img0948.jpg",
     "/photos/Dom/img0074.jpg",
     "/photos/Buducnost/s1970.jpg",
@@ -16,13 +16,13 @@ const rows = [
   [
     "/photos/Buducnost/s2151.jpg",
     "/photos/Jadran/img2811.jpg",
-    "/photos/Dom/img0346.jpg",
+    "/photos/Dom/img0214.jpg",
     "/photos/Buducnost/s2053.jpg",
     "/photos/Jadran/img0540.jpg",
     "/photos/Dom/img0227.jpg",
   ],
   [
-    "/photos/Dom/img0346.jpg",
+    "/photos/Dom/img0214.jpg",
     "/photos/Buducnost/s1970.jpg",
     "/photos/Jadran/img0948.jpg",
     "/photos/Dom/img0260.jpg",

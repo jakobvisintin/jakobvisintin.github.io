@@ -24,6 +24,8 @@ export interface Album {
   /** Folder inside public/photos */
   folder: string;
   cover: string;
+  hero: string;
+  heroRatio?: ImageRatio;
   descriptionKey: TranslationKey;
 }
 
@@ -34,6 +36,8 @@ export const albums: Album[] = [
     subtitle: "The Gym",
     folder: "Jadran",
     cover: "/photos/Jadran/img2811.jpg",
+    hero: "/photos/Jadran/img2413.jpg",
+    heroRatio: "16/9",
     descriptionKey: "album.jadran.desc",
   },
   {
@@ -42,6 +46,8 @@ export const albums: Album[] = [
     subtitle: "The Jerseys",
     folder: "Dom",
     cover: "/photos/Dom/img0260.jpg",
+    hero: "/photos/Dom/img0260.jpg",
+    heroRatio: "4/5",
     descriptionKey: "album.dom.desc",
   },
   {
@@ -49,7 +55,9 @@ export const albums: Album[] = [
     title: "Buducnost",
     subtitle: "The Personal",
     folder: "Buducnost",
-    cover: "/photos/Buducnost/s1928.jpg",
+    cover: "/photos/Buducnost/s2151.jpg",
+    hero: "/photos/Buducnost/s2151.jpg",
+    heroRatio: "4/5",
     descriptionKey: "album.buducnost.desc",
   },
 ];
@@ -137,7 +145,7 @@ export const theStoryCategories: GalleryCategory[] = [
     images: [
       { src: "/photos/Dom/img0260.jpg", alt: "Basketball photography — human stories", caption: "Human stories", ratio: "4/5" },
       { src: "/photos/Jadran/img0614.jpg", alt: "Basketball photography — human stories", caption: "Human stories", ratio: "3/2" },
-      { src: "/photos/Dom/img0346.jpg", alt: "Basketball photography — human stories", caption: "Human stories", ratio: "4/5" },
+      { src: "/photos/Dom/img0214.jpg", alt: "Basketball photography — human stories", caption: "Human stories", ratio: "4/5" },
     ],
   },
 ];
