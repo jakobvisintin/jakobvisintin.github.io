@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Inter, Instrument_Serif } from "next/font/google";
+import { Bodoni_Moda, Archivo, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import type { CSSProperties } from "react";
 import Nav from "@/components/Nav";
@@ -12,21 +12,19 @@ import ScrollTitles from "@/components/ScrollTitles";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { asset } from "@/lib/asset";
 
-const anton = Anton({
+const bodoni = Bodoni_Moda({
   subsets: ["latin"],
-  weight: "400",
-  style: "normal",
+  weight: ["400", "700"],
 });
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
 
-const instrumentSerif = Instrument_Serif({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: "400",
-  style: "italic",
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -147,12 +145,12 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${anton.className} ${inter.className} ${instrumentSerif.className}`}
+      className={`${bodoni.className} ${archivo.className} ${plexMono.className}`}
       style={
         {
-          "--font-anton": anton.style.fontFamily,
-          "--font-inter": inter.style.fontFamily,
-          "--font-instrument-serif": instrumentSerif.style.fontFamily,
+          "--font-bodoni": bodoni.style.fontFamily,
+          "--font-archivo": archivo.style.fontFamily,
+          "--font-plex-mono": plexMono.style.fontFamily,
         } as CSSProperties
       }
     >
