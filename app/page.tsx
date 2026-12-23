@@ -34,15 +34,6 @@ export default function Home() {
             <br />
             Visintin
           </h1>
-
-          <div className="home-mast-media">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={asset("/photos/Jadran/img0593.jpg")}
-              alt="Basketball photography by Jakob Visintin"
-            />
-            <span className="home-mast-caption">Jadran · Trieste</span>
-          </div>
         </div>
       </section>
 
@@ -76,10 +67,12 @@ export default function Home() {
 
       {/* Photo strip */}
       <section className="home-strip" aria-hidden="true">
-        {strip.map((src) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={src} src={asset(src)} alt="" loading="lazy" />
-        ))}
+        <div className="home-strip-track">
+          {[...strip, ...strip].map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={`${src}-${i}`} src={asset(src)} alt="" loading="lazy" />
+          ))}
+        </div>
       </section>
 
       {/* Contact */}

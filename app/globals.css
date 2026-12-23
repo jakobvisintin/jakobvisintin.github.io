@@ -1452,16 +1452,24 @@ ol {
 }
 
 .home-strip {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 6px;
-  padding: 0 6px;
+  overflow: hidden;
   background: var(--black);
 }
 
+.home-strip-track {
+  display: flex;
+  gap: 6px;
+  width: max-content;
+  animation: stripMove 38s linear infinite;
+}
+
+.home-strip:hover .home-strip-track {
+  animation-play-state: paused;
+}
+
 .home-strip img {
-  width: 100%;
-  aspect-ratio: 3 / 4;
+  width: clamp(180px, 22vw, 320px);
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   filter: grayscale(1);
   transition: filter 0.6s var(--ease-out);
@@ -1469,6 +1477,15 @@ ol {
 
 .home-strip img:hover {
   filter: grayscale(0);
+}
+
+@keyframes stripMove {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 3px));
+  }
 }
 
 .home-contact {
@@ -1495,8 +1512,8 @@ ol {
     order: 0;
   }
 
-  .home-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .home-strip img {
+    width: 150px;
   }
 
   .home-mast-title {

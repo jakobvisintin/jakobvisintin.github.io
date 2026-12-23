@@ -1,7 +1,7 @@
 const glyph = {
   fontFamily: "var(--font-display), Arial Black, sans-serif",
   fontWeight: 800,
-  fontSize: "62px",
+  fontSize: "40px",
 };
 
 export default function Monogram({ className }: { className?: string }) {
@@ -12,11 +12,20 @@ export default function Monogram({ className }: { className?: string }) {
       aria-hidden="true"
       focusable="false"
     >
-      <g fill="#ff0000">
-        <text x="40" y="72" textAnchor="middle" style={glyph}>
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="7"
+        strokeLinecap="square"
+      >
+        <path d="M26 10 H10 V26" />
+        <path d="M74 90 H90 V74" />
+      </g>
+      <g fill="currentColor">
+        <text x="43" y="64" textAnchor="middle" style={glyph}>
           J
         </text>
-        <text x="60" y="72" textAnchor="middle" style={glyph}>
+        <text x="57" y="64" textAnchor="middle" style={glyph}>
           V
         </text>
       </g>

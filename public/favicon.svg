@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <g fill="#ff0000" font-family="Arial Black, Helvetica, sans-serif" font-weight="800" font-size="62" text-anchor="middle">
-    <text x="40" y="72">J</text>
-    <text x="60" y="72">V</text>
+  <g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="square">
+    <path d="M26 10 H10 V26"/>
+    <path d="M74 90 H90 V74"/>
+  </g>
+  <g fill="#ffffff" font-family="Arial Black, Helvetica, sans-serif" font-weight="800" font-size="40" text-anchor="middle">
+    <text x="43" y="64">J</text>
+    <text x="57" y="64">V</text>
   </g>
 </svg>
