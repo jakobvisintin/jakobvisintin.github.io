@@ -4,8 +4,8 @@
     <path d="M26 10 H10 V26"/>
     <path d="M74 90 H90 V74"/>
   </g>
-  <g fill="#ffffff" font-family="Arial Black, Helvetica, sans-serif" font-weight="800" font-size="40" text-anchor="middle">
-    <text x="43" y="64">J</text>
-    <text x="57" y="64">V</text>
+  <g fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M43 20 V52 C43 66 23 66 23 50"/>
+    <path d="M53 20 L65 66 L77 20"/>
   </g>
 </svg>
