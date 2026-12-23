@@ -30,7 +30,6 @@ export const photographer = site.photographer;
 export const navLinks: Array<{ label: TranslationKey; href: string }> = [
   { label: "nav.home", href: "/" },
   { label: "nav.myWork", href: "/selected-works" },
-  { label: "nav.aboutMe", href: "/about" },
   { label: "nav.contact", href: "/contact" },
 ];
 

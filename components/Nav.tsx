@@ -75,7 +75,6 @@ export default function Nav() {
 const menuEntries = [
   { href: "/", key: "menu.home" },
   { href: "/selected-works", key: "menu.myWork" },
-  { href: "/about", key: "menu.aboutMe" },
   { href: "/contact", key: "menu.contact" },
 ];
 

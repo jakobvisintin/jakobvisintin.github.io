@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { contact, socials } from "@/lib/site";
 import Localized from "@/components/Localized";
 import WordBackground from "@/components/WordBackground";
@@ -47,9 +46,6 @@ export default function Contact() {
           <EmailLink className="btn fx-9" email={contact.email} subject="Photography enquiry">
             <span className="btn-label">{contact.email}</span>
           </EmailLink>
-          <Link href="/about" className="btn fx-9">
-            <Localized k="contact.moreAbout" as="span" className="btn-label" />
-          </Link>
         </div>
 
         <div

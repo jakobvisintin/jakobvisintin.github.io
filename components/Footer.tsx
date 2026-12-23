@@ -8,7 +8,6 @@ import type { TranslationKey } from "@/lib/i18n";
 const footerLinks: Array<{ href: string; label: TranslationKey }> = [
   { href: "/", label: "nav.home" },
   { href: "/selected-works", label: "nav.myWork" },
-  { href: "/about", label: "nav.aboutMe" },
   { href: "/contact", label: "nav.contact" },
 ];
 

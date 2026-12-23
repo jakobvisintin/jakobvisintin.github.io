@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/my-work/jadran", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/my-work/dom", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/my-work/buducnost", priority: 0.7, changeFrequency: "monthly" as const },
-    { path: "/about", priority: 0.6, changeFrequency: "yearly" as const },
     { path: "/contact", priority: 0.7, changeFrequency: "yearly" as const },
     { path: "/privacy", priority: 0.2, changeFrequency: "yearly" as const },
     { path: "/cookies", priority: 0.2, changeFrequency: "yearly" as const },

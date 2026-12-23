@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <g fill="#ff0000" font-family="Arial Black, Helvetica, sans-serif" font-weight="800" font-size="46" text-anchor="middle" dominant-baseline="central">
-    <text x="43" y="50">J</text>
-    <text x="57" y="50">V</text>
+  <g fill="#ff0000" font-family="Arial Black, Helvetica, sans-serif" font-weight="800" font-size="62" text-anchor="middle">
+    <text x="40" y="72">J</text>
+    <text x="60" y="72">V</text>
   </g>
 </svg>

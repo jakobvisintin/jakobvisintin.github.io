@@ -39,7 +39,6 @@ export default function Hero() {
         </h1>
 
         <div className="hero-meta">
-          <p className="hero-sub">{t("hero.subtitle")}</p>
           <div className="scroll-cue">
             <span>{t("hero.scroll")}</span>
             <div className="scroll-line" />
