@@ -1342,6 +1342,17 @@ ol {
   margin-top: clamp(28px, 4vh, 48px);
 }
 
+.home-contact {
+  text-align: center;
+}
+
+.home-contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
 .home-statement-title {
   font-size: clamp(36px, 6vw, 110px);
   max-width: 1200px;
