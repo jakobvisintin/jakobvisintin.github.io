@@ -4,11 +4,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 export const pageTransition = {
-  hidden: { opacity: 0, y: 90 },
+  hidden: { opacity: 0, scale: 0.96 },
   show: {
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.76, 0, 0.24, 1] as const },
+    scale: 1,
+    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
