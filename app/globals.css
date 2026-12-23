@@ -14,9 +14,9 @@
   --grey: #8d8d8d;
   --line: rgba(242, 240, 234, 0.14);
 
-  --font-display: var(--font-bodoni, "Bodoni Moda", serif);
+  --font-display: var(--font-syne, "Syne", sans-serif);
   --font-sans: var(--font-archivo, "Archivo", sans-serif);
-  --font-serif: var(--font-bodoni, "Bodoni Moda", serif);
+  --font-serif: var(--font-archivo-italic, "Archivo", sans-serif);
   --font-mono: var(--font-plex-mono, "IBM Plex Mono", monospace);
 
   --nav-h: 72px;
@@ -1298,67 +1298,48 @@ ol {
   transform-origin: left center;
 }
 
-/* ---------- Home index ---------- */
+/* ---------- Home gallery ---------- */
 
-.home-index-head {
+.home-gallery-head {
   display: flex;
   justify-content: space-between;
   gap: 16px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 14px;
-  margin-bottom: 4px;
+  margin-bottom: 12px;
 }
 
-.home-index-row {
+.home-gallery-grid {
   display: grid;
-  grid-template-columns: 48px 84px 1fr auto;
-  align-items: center;
-  gap: clamp(16px, 3vw, 40px);
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-  color: inherit;
-  text-decoration: none;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 12px);
 }
 
-.home-index-num {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--grey);
-}
-
-.home-index-thumb {
-  width: 84px;
-  aspect-ratio: 2 / 3;
+.home-gallery-item {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--panel);
 }
 
-.home-index-thumb img {
+.home-gallery-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   filter: grayscale(1);
-  transition: transform 0.8s var(--ease-out), filter 0.6s var(--ease-out);
+  transition: transform 0.9s var(--ease-out), filter 0.6s var(--ease-out);
 }
 
-.home-index-row:hover .home-index-thumb img {
-  transform: scale(1.06);
+.home-gallery-item:hover img {
+  transform: scale(1.05);
   filter: grayscale(0);
 }
 
-.home-index-title {
-  font-size: clamp(40px, 7vw, 120px);
-  line-height: 0.9;
-}
-
-.home-index-arrow {
-  color: var(--grey);
-  transition: transform 0.4s var(--ease-out), color 0.4s var(--ease-out);
-}
-
-.home-index-row:hover .home-index-arrow {
-  transform: translate(4px, -4px);
-  color: var(--offwhite);
+.home-gallery-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(28px, 4vh, 48px);
 }
 
 .home-statement-title {
@@ -1374,13 +1355,8 @@ ol {
 }
 
 @media (max-width: 640px) {
-  .home-index-row {
-    grid-template-columns: 28px 56px 1fr auto;
-    gap: 12px;
-  }
-
-  .home-index-thumb {
-    width: 56px;
+  .home-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

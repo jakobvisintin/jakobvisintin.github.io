@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Archivo, IBM_Plex_Mono } from "next/font/google";
+import { Syne, Archivo, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import type { CSSProperties } from "react";
 import Nav from "@/components/Nav";
@@ -12,14 +12,20 @@ import ScrollTitles from "@/components/ScrollTitles";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { asset } from "@/lib/asset";
 
-const bodoni = Bodoni_Moda({
+const syne = Syne({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["700", "800"],
 });
 
 const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
+});
+
+const archivoItalic = Archivo({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: "italic",
 });
 
 const plexMono = IBM_Plex_Mono({
@@ -145,11 +151,12 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bodoni.className} ${archivo.className} ${plexMono.className}`}
+      className={`${syne.className} ${archivo.className} ${archivoItalic.className} ${plexMono.className}`}
       style={
         {
-          "--font-bodoni": bodoni.style.fontFamily,
+          "--font-syne": syne.style.fontFamily,
           "--font-archivo": archivo.style.fontFamily,
+          "--font-archivo-italic": archivoItalic.style.fontFamily,
           "--font-plex-mono": plexMono.style.fontFamily,
         } as CSSProperties
       }
