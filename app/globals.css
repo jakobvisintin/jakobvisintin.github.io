@@ -1481,7 +1481,7 @@ ol {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding: clamp(20px, 3vw, 44px) 0;
+  padding: clamp(12px, 2vw, 28px) 0;
   background: radial-gradient(ellipse at 50% 50%, #19191c 0%, var(--black) 64%);
 }
 
@@ -1508,7 +1508,7 @@ ol {
 
 .home-strip-stage {
   position: relative;
-  height: calc(var(--strip-w) * 2.1);
+  height: calc(var(--strip-w) * 2.45);
   perspective: calc(var(--strip-w) * 6);
   perspective-origin: 50% 50%;
 }
@@ -1518,7 +1518,7 @@ ol {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  animation: stripSpin var(--strip-dur) linear infinite;
+  will-change: transform;
 }
 
 .home-strip-frame {
@@ -1530,9 +1530,21 @@ ol {
   margin-left: calc(var(--strip-w) / -2);
   margin-top: calc(var(--strip-w) * -0.625);
   transform: rotateY(calc(var(--i) * 30deg)) translateZ(var(--strip-radius));
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  cursor: grab;
+}
+
+.home-strip-lift {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   box-shadow: 0 34px 90px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.4s var(--ease-out, ease);
 }
 
 .home-strip-frame img {
@@ -1545,18 +1557,26 @@ ol {
   animation-delay: calc((12 - var(--i)) * var(--strip-dur) / -12);
 }
 
-.home-strip:hover .home-strip-ring,
-.home-strip:hover .home-strip-frame img {
-  animation-play-state: paused;
+.home-strip-frame.is-picked {
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  cursor: grabbing;
 }
 
-@keyframes stripSpin {
-  from {
-    transform: rotateY(0deg);
-  }
-  to {
-    transform: rotateY(-360deg);
-  }
+.home-strip-frame.is-picked .home-strip-lift {
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.55),
+    0 0 30px rgba(255, 255, 255, 0.55),
+    0 0 90px rgba(255, 255, 255, 0.38),
+    0 0 190px rgba(255, 255, 255, 0.22),
+    0 50px 140px rgba(0, 0, 0, 0.65);
+}
+
+.home-strip-frame.is-picked img {
+  animation: none;
+  filter: grayscale(0) blur(0px) brightness(1.08) contrast(1.06);
 }
 
 @keyframes stripFocus {
@@ -2523,6 +2543,14 @@ html.is-screenshot-blocked .album-protected {
     margin: 0;
     transform: none;
     box-shadow: none;
+    backface-visibility: visible;
+    cursor: default;
+  }
+
+  .home-strip-lift {
+    box-shadow: none;
+    transform-style: flat;
+    backface-visibility: visible;
   }
 
   .home-strip-frame img {
