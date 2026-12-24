@@ -26,7 +26,6 @@ export default function Home() {
           <div className="home-mast-top">
             <span className="label">Basketball photography</span>
             <span className="label">Italy / Slovenia</span>
-            <span className="label">Jakob Visintin</span>
           </div>
 
           <h1 className="display home-mast-title">
