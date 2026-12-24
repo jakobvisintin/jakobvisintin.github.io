@@ -17,14 +17,8 @@ export default function SelectedWorks() {
           <Localized k="section.projects" as="h2" className="display section-title" />
 
           {/* ————— My Work — the albums ————— */}
-          <div style={{ paddingTop: "clamp(48px, 8vh, 96px)", paddingBottom: "clamp(140px, 20vh, 260px)" }}>
+          <div style={{ paddingTop: "clamp(48px, 8vh, 96px)" }}>
             <MyWorkAlbums />
-          </div>
-
-          <div style={{ textAlign: "center" }}>
-            <Link href="/selected-works#works" className="btn fx-9">
-              <Localized k="works.theWorks" as="span" className="btn-label" />
-            </Link>
           </div>
         </div>
       </section>

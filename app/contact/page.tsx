@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { contact, socials } from "@/lib/site";
 import Localized from "@/components/Localized";
-import WordBackground from "@/components/WordBackground";
+import ContactShader from "@/components/ContactShader";
 import InstagramCard from "@/components/InstagramCard";
 import EmailLink from "@/components/EmailLink";
 
@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <section className="section section-black cta" id="contact" style={{ position: "relative" }}>
-      <WordBackground />
-      <div className="container" style={{ position: "relative" }}>
+    <section className="section cta" id="contact">
+      <ContactShader />
+      <div className="container cta-content">
         <span className="label" style={{ justifyContent: "center" }}>
           <Localized k="section.contact" as="span" />
         </span>

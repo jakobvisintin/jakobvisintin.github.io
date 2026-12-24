@@ -11,15 +11,16 @@ export default function PageBackdrop() {
   const { scrollYProgress } = useScroll();
   const reduced = useReducedMotion();
 
+  // Animated filters on a full-screen fixed layer force expensive repaints on
+  // every scroll frame. Scale + opacity stay on the compositor instead.
   const scale = useTransform(scrollYProgress, [0, 0.45], [1, 0.82]);
-  const filter = useTransform(scrollYProgress, [0, 0.45], ["blur(0px)", "blur(22px)"]);
   const opacity = useTransform(scrollYProgress, [0, 0.45], [1, 0.5]);
 
   return (
     <motion.div
       className="page-backdrop"
       aria-hidden="true"
-      style={reduced ? undefined : { scale, filter, opacity }}
+      style={reduced ? undefined : { scale, opacity }}
     >
       <BackdropSlideshow />
     </motion.div>
