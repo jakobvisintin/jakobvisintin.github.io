@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageProvider";
 import { albums } from "@/lib/projects";
@@ -80,13 +81,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Photo strip */}
+      {/* Photo strip — 3D lens barrel */}
       <section className="home-strip" aria-hidden="true">
-        <div className="home-strip-track">
-          {[...strip, ...strip].map((src, i) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img key={`${src}-${i}`} src={asset(src)} alt="" loading="lazy" />
-          ))}
+        <div className="home-strip-stage">
+          <div className="home-strip-ring">
+            {[...strip, ...strip].map((src, i) => (
+              <div
+                className="home-strip-frame"
+                key={`${src}-${i}`}
+                style={{ "--i": i } as CSSProperties}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={asset(src)} alt="" loading="lazy" />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
