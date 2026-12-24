@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import CookieNotice from "@/components/CookieNotice";
 import PageBackdrop from "@/components/PageBackdrop";
 import ContactFab from "@/components/ContactFab";
+import SmoothScroll from "@/components/SmoothScroll";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { asset } from "@/lib/asset";
 
@@ -162,6 +163,7 @@ export default function RootLayout({
     >
       <body>
         <PageBackdrop />
+        <SmoothScroll />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

@@ -53,10 +53,12 @@ export default function Lightbox({
     window.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document.dispatchEvent(new CustomEvent("tlf:scroll-lock", { detail: true }));
     closeRef.current?.focus();
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
+      document.dispatchEvent(new CustomEvent("tlf:scroll-lock", { detail: false }));
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, images.length, onClose]);
